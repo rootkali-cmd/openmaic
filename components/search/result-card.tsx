@@ -166,10 +166,10 @@ export function LessonResultCard({
       </div>
       <div className="flex flex-1 flex-col p-4">
         <h3 className="truncate text-[13.5px] font-bold text-white">{record.title}</h3>
-        <p className="mt-1 line-clamp-2 min-h-[32px] text-[11px] leading-4 text-white/45">
+        <p className="mt-1 line-clamp-2 min-h-[32px] text-[11px] leading-4 text-white/65">
           {record.summary || record.question}
         </p>
-        <div className="mt-auto flex items-center justify-between pt-3 text-[10px] text-white/35">
+        <div className="mt-auto flex items-center justify-between pt-3 text-[10px] text-white/60">
           <span>{relative}</span>
           <span className="inline-flex items-center gap-1 font-semibold text-[#B9A8FF] transition group-hover:gap-2">
             افتح الدرس
@@ -196,10 +196,10 @@ export function PlanResultCard({ plan, relative }: { plan: StudyPlan; relative: 
           <Target className="size-3.5 shrink-0 text-[#FB7E5B]" aria-hidden />
           {plan.subject}
         </h3>
-        <p className="mt-1 line-clamp-2 min-h-[32px] text-[11px] leading-4 text-white/45">
+        <p className="mt-1 line-clamp-2 min-h-[32px] text-[11px] leading-4 text-white/65">
           {plan.topics.length > 0 ? plan.topics.join(' · ') : 'خطة على قد امتحانك'}
         </p>
-        <div className="mt-auto flex items-center justify-between pt-3 text-[10px] text-white/35">
+        <div className="mt-auto flex items-center justify-between pt-3 text-[10px] text-white/60">
           <span>{relative}</span>
           <span className="inline-flex items-center gap-1 font-semibold text-[#B9A8FF] transition group-hover:gap-2">
             افتح الخطة
@@ -232,10 +232,10 @@ export function QuizResultCard({
           <FlaskConical className="size-3.5 shrink-0 text-[#00C386]" aria-hidden />
           {attempt.topic}
         </h3>
-        <p className="mt-1 line-clamp-2 min-h-[32px] text-[11px] leading-4 text-white/45">
+        <p className="mt-1 line-clamp-2 min-h-[32px] text-[11px] leading-4 text-white/65">
           {attempt.correct} إجابة صح من {attempt.total} · تقدر تحل تاني في أي وقت.
         </p>
-        <div className="mt-auto flex items-center justify-between pt-3 text-[10px] text-white/35">
+        <div className="mt-auto flex items-center justify-between pt-3 text-[10px] text-white/60">
           <span>{relative}</span>
           <span className="inline-flex items-center gap-1 font-semibold text-[#B9A8FF] transition group-hover:gap-2">
             حل تاني

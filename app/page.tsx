@@ -156,7 +156,7 @@ export default function TutorPage() {
           }}
           placeholder={t('tutor.placeholder')}
           aria-label={t('tutor.placeholder')}
-          className="max-h-32 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-[14px] leading-6 text-white outline-none placeholder:text-white/35"
+          className="max-h-32 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-[14px] leading-6 text-white outline-none placeholder:text-white/60"
         />
         <button
           type="button"
@@ -164,7 +164,7 @@ export default function TutorPage() {
           disabled={!value.trim() || busy}
           aria-label={t('tutor.send')}
           title={t('tutor.send')}
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-[#9178E6] text-white transition hover:bg-[#7C63D8] disabled:bg-white/[0.08] disabled:text-white/30"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-[#7a5ad6] text-white transition hover:bg-[#7C63D8] disabled:bg-white/[0.08] disabled:text-white/50"
         >
           <ArrowUp className="size-4.5" aria-hidden />
         </button>
@@ -215,7 +215,7 @@ export default function TutorPage() {
 
             <div className="mt-8 w-full">{askBar}</div>
 
-            <p className="mt-3 text-[10.5px] leading-5 text-white/45">{t('tutor.soonHint')}</p>
+            <p className="mt-3 text-[10.5px] leading-5 text-white/65">{t('tutor.soonHint')}</p>
           </div>
         </div>
       ) : (
@@ -225,10 +225,10 @@ export default function TutorPage() {
               {messages.map((message) =>
                 message.role === 'user' ? (
                   <div key={message.id} className="flex max-w-[85%] flex-col gap-1 self-end">
-                    <span className="px-1 text-[10px] font-semibold text-white/30">
+                    <span className="px-1 text-[10px] font-semibold text-white/60">
                       {t('tutor.you')}
                     </span>
-                    <div className="rounded-2xl rounded-ee-md bg-[#9178E6] px-4 py-2.5 text-[13.5px] leading-7 text-white shadow-[0_10px_24px_-14px_rgba(145,120,230,0.9)]">
+                    <div className="rounded-2xl rounded-ee-md bg-[#7a5ad6] px-4 py-2.5 text-[13.5px] leading-7 text-white shadow-[0_10px_24px_-14px_rgba(145,120,230,0.9)]">
                       {message.text}
                     </div>
                   </div>

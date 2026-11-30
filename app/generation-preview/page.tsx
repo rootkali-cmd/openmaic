@@ -555,7 +555,7 @@ function GenerationPreviewContent() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex items-center gap-3 text-sm text-muted-foreground/50 font-medium uppercase tracking-widest"
+                className="flex items-center gap-3 text-sm text-muted-foreground/75 font-medium uppercase tracking-widest"
               >
                 <Sparkles className="size-3 animate-pulse" />
                 {t('generation.aiWorking')}

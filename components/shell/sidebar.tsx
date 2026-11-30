@@ -100,7 +100,7 @@ export function ShellSidebar() {
           aria-label={toggleLabel}
           aria-expanded={!collapsed}
           title={toggleLabel}
-          className="grid size-6 shrink-0 place-items-center rounded-md border border-white/10 bg-white/[0.04] text-white/45 transition hover:border-[#9178E6]/45 hover:bg-white/[0.08] hover:text-white"
+          className="grid size-6 shrink-0 place-items-center rounded-md border border-white/10 bg-white/[0.04] text-white/65 transition hover:border-[#9178E6]/45 hover:bg-white/[0.08] hover:text-white"
         >
           {collapsed ? (
             <ChevronRight className="size-3.5 rtl:rotate-180" aria-hidden />
@@ -123,7 +123,7 @@ export function ShellSidebar() {
             return (
               <span
                 key={item.key}
-                className={`flex cursor-default items-center gap-3 rounded-xl py-2.5 text-[13px] text-white/35 ${
+                className={`flex cursor-default items-center gap-3 rounded-xl py-2.5 text-[13px] text-white/60 ${
                   collapsed ? 'justify-center px-0' : 'px-3'
                 }`}
                 title={collapsed ? `${label} — ${t('shell.soon')}` : t('shell.soon')}
@@ -131,7 +131,7 @@ export function ShellSidebar() {
                 <Icon className="size-4.5 shrink-0" aria-hidden />
                 {collapsed ? null : <span className="flex-1 truncate">{label}</span>}
                 {collapsed ? null : (
-                  <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[9px] font-semibold text-white/40">
+                  <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[9px] font-semibold text-white/60">
                     {t('shell.soon')}
                   </span>
                 )}
@@ -221,7 +221,7 @@ export function ShellSidebar() {
                   {t('shell.pro.cta')}
                 </span>
               </div>
-              <p className="mt-1.5 text-[10.5px] leading-5 text-white/45">{t('shell.pro.blurb')}</p>
+              <p className="mt-1.5 text-[10.5px] leading-5 text-white/65">{t('shell.pro.blurb')}</p>
             </>
           )}
         </a>
@@ -233,7 +233,7 @@ export function ShellSidebar() {
             }`}
           >
             <span
-              className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#9178E6] to-[#5B3FC7] text-[11px] font-black text-white"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#7a5ad6] to-[#5B3FC7] text-[11px] font-black text-white"
               title={
                 collapsed
                   ? `${displayName}${profile.email ? ` — ${profile.email}` : ''}`
@@ -246,7 +246,7 @@ export function ShellSidebar() {
               <>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[12px] font-semibold text-white/80">{displayName}</p>
-                  <p className="truncate text-[10px] text-white/40">
+                  <p className="truncate text-[10px] text-white/60">
                     {profile.email ?? 'حسابك متصل بدارس'}
                   </p>
                 </div>
@@ -275,7 +275,7 @@ export function ShellSidebar() {
                 <p className="truncate text-[12px] font-semibold text-white/80">
                   {t('shell.guest.name')}
                 </p>
-                <p className="truncate text-[10px] text-white/40">{t('shell.guest.hint')}</p>
+                <p className="truncate text-[10px] text-white/60">{t('shell.guest.hint')}</p>
               </div>
             )}
           </a>

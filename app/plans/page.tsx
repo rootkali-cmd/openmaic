@@ -146,7 +146,7 @@ export default function StudyPlansPage() {
                 </span>
                 <div>
                   <h2 className="text-[15px] font-black text-white">خطة على قد امتحانك</h2>
-                  <p className="text-[11px] text-white/40">
+                  <p className="text-[11px] text-white/60">
                     اكتب المواضيع وسيب دارس يوزّعها على الأيام.
                   </p>
                 </div>
@@ -159,7 +159,7 @@ export default function StudyPlansPage() {
                     value={subject}
                     onChange={(event) => setSubject(event.target.value.slice(0, 60))}
                     placeholder="مثال: فيزياء — الوحدة الثالثة"
-                    className="h-10 rounded-xl border border-white/10 bg-[#12141F] px-3 text-[13px] text-white outline-none transition placeholder:text-white/30 focus:border-[#9178E6]/60"
+                    className="h-10 rounded-xl border border-white/10 bg-[#12141F] px-3 text-[13px] text-white outline-none transition placeholder:text-white/60 focus:border-[#9178E6]/60"
                   />
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -198,7 +198,7 @@ export default function StudyPlansPage() {
                   onChange={(event) => setTopicsText(event.target.value.slice(0, 1200))}
                   rows={4}
                   placeholder={'قانون نيوتن التاني\nالحركة في خط مستقيم\nالشغل والطاقة'}
-                  className="resize-none rounded-xl border border-white/10 bg-[#12141F] px-3 py-2.5 text-[13px] leading-6 text-white outline-none transition placeholder:text-white/30 focus:border-[#9178E6]/60"
+                  className="resize-none rounded-xl border border-white/10 bg-[#12141F] px-3 py-2.5 text-[13px] leading-6 text-white outline-none transition placeholder:text-white/60 focus:border-[#9178E6]/60"
                 />
               </label>
 
@@ -219,7 +219,7 @@ export default function StudyPlansPage() {
                 <Target className="size-8" aria-hidden />
               </span>
               <h2 className="mt-5 text-[20px] font-black text-white">مفيش خطة لسه</h2>
-              <p className="mt-2 max-w-sm text-[12.5px] leading-7 text-white/45">
+              <p className="mt-2 max-w-sm text-[12.5px] leading-7 text-white/65">
                 ابدأ بخطة واحدة، ودارس هيقسّم المواضيع على الأيام اللي فاضلة.
               </p>
               <button
@@ -265,7 +265,7 @@ function PlanCard({ plan, onChanged }: { plan: StudyPlan; onChanged: () => void 
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-[14px] font-bold text-white">{plan.subject}</h3>
-          <p className="mt-0.5 text-[10.5px] text-white/40">
+          <p className="mt-0.5 text-[10.5px] text-white/60">
             {countdown} · {plan.minutesPerDay} دقيقة/يوم
           </p>
         </div>
@@ -277,7 +277,7 @@ function PlanCard({ plan, onChanged }: { plan: StudyPlan; onChanged: () => void 
             toast.info('اتشالت الخطة.');
           }}
           aria-label="حذف الخطة"
-          className="grid size-7 place-items-center rounded-full text-white/30 transition hover:bg-white/[0.06] hover:text-[#FB7E5B]"
+          className="grid size-7 place-items-center rounded-full text-white/60 transition hover:bg-white/[0.06] hover:text-[#FB7E5B]"
         >
           <Trash2 className="size-3.5" aria-hidden />
         </button>
@@ -290,7 +290,7 @@ function PlanCard({ plan, onChanged }: { plan: StudyPlan; onChanged: () => void 
             style={{ width: `${percent}%` }}
           />
         </div>
-        <span className="text-[10px] font-semibold tabular-nums text-white/45">
+        <span className="text-[10px] font-semibold tabular-nums text-white/65">
           {done}/{total}
         </span>
       </div>
@@ -317,7 +317,7 @@ function PlanCard({ plan, onChanged }: { plan: StudyPlan; onChanged: () => void 
               </span>
               <span
                 className={`text-[11.5px] leading-5 ${
-                  task.done ? 'text-white/30 line-through' : 'text-white/70'
+                  task.done ? 'text-white/60 line-through' : 'text-white/70'
                 }`}
               >
                 {task.label}

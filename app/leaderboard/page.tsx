@@ -232,7 +232,7 @@ export default function LeaderboardPage() {
           {hydrated && !hasActivity ? (
             <div className="mt-4 rounded-3xl border border-white/[0.08] bg-white/[0.03] px-6 py-9 text-center">
               <p className="text-[13px] font-bold text-white">لسه مفيش نشاط محفوظ</p>
-              <p className="mx-auto mt-2 max-w-sm text-[11.5px] leading-6 text-white/45">
+              <p className="mx-auto mt-2 max-w-sm text-[11.5px] leading-6 text-white/65">
                 اسأل دارس أول سؤال، أو ابدأ جلسة تركيز ١٠ دقايق، وكل رقم هنا هيتحسب لوحده.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -259,7 +259,7 @@ export default function LeaderboardPage() {
             <section className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-[13px] font-bold text-white">آخر ٧ أيام</h2>
-                <span className="text-[10px] text-white/35">دروس + اختبارات</span>
+                <span className="text-[10px] text-white/60">دروس + اختبارات</span>
               </div>
               <div className="mt-5 flex h-[150px] items-end gap-2">
                 {stats.days.map((day) => {
@@ -274,7 +274,7 @@ export default function LeaderboardPage() {
                         }`}
                         style={{ height: `${height}%` }}
                       />
-                      <span className="text-center text-[9px] text-white/35">{day.label}</span>
+                      <span className="text-center text-[9px] text-white/60">{day.label}</span>
                     </div>
                   );
                 })}
@@ -288,7 +288,7 @@ export default function LeaderboardPage() {
                     ))
                   : null}
               </div>
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3 text-[10.5px] text-white/40">
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3 text-[10.5px] text-white/60">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="size-2 rounded-sm bg-[#9178E6]" aria-hidden />
                   نشاط مسجّل
@@ -323,7 +323,7 @@ export default function LeaderboardPage() {
                       </span>
                       <span
                         className={`flex-1 text-[11.5px] ${
-                          item.done ? 'font-semibold text-white/80' : 'text-white/35'
+                          item.done ? 'font-semibold text-white/80' : 'text-white/60'
                         }`}
                       >
                         {item.label}
@@ -348,7 +348,7 @@ export default function LeaderboardPage() {
                 <Users className="size-4 text-[#9178E6]" aria-hidden />
                 ترتيب الطلاب
               </h2>
-              <span className="text-[10px] text-white/35">
+              <span className="text-[10px] text-white/60">
                 {signedIn ? 'نشاط حقيقي متزامن من الحسابات' : 'سجّل عشان تظهر في الترتيب'}
               </span>
             </div>
@@ -356,7 +356,7 @@ export default function LeaderboardPage() {
               <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5">
                 <span className="min-w-0 text-[11px] font-semibold leading-5 text-white/70">
                   أظهر اسمي في ترتيب الطلاب
-                  <span className="block text-[9.5px] font-normal leading-4 text-white/35">
+                  <span className="block text-[9.5px] font-normal leading-4 text-white/60">
                     {syncOff
                       ? 'المزامنة متوقفة واسمك مش ظاهر لحد — نشاطك لسه محفوظ على جهازك.'
                       : 'نشاطك الحقيقي بيتزامن مع الترتيب تلقائيًا.'}
@@ -381,7 +381,7 @@ export default function LeaderboardPage() {
               </div>
             ) : null}
             {shared.length === 0 ? (
-              <p className="mt-4 text-[11.5px] leading-6 text-white/45">
+              <p className="mt-4 text-[11.5px] leading-6 text-white/65">
                 لسه مفيش نشاط متزامن من طلاب تانيين. أول ما حد يسجّل ويذاكر، هيظهر هنا بترتيب حقيقي.
               </p>
             ) : (
@@ -397,7 +397,7 @@ export default function LeaderboardPage() {
                       className={`grid size-7 shrink-0 place-items-center rounded-lg text-[11px] font-black tabular-nums ${
                         row.rank <= 3
                           ? 'bg-[#FFD84D]/15 text-[#FFE9A3]'
-                          : 'bg-white/[0.05] text-white/40'
+                          : 'bg-white/[0.05] text-white/60'
                       }`}
                     >
                       {row.rank}
@@ -407,11 +407,11 @@ export default function LeaderboardPage() {
                         {row.name}
                         {row.isMe ? ' (انت)' : ''}
                       </span>
-                      <span className="block truncate text-[9.5px] text-white/35">
+                      <span className="block truncate text-[9.5px] text-white/60">
                         {[row.universityNameAr, row.major].filter(Boolean).join(' · ') || 'طالب'}
                       </span>
                     </span>
-                    <span className="text-end text-[9.5px] leading-4 text-white/45">
+                    <span className="text-end text-[9.5px] leading-4 text-white/65">
                       <span className="block font-bold text-white/75">
                         {row.focusMinutes} د تركيز
                       </span>
@@ -430,7 +430,7 @@ export default function LeaderboardPage() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event(FOCUS_OPEN_EVENT))}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#9178E6] px-4 text-[11.5px] font-bold text-white transition hover:bg-[#7C63D8]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#7a5ad6] px-4 text-[11.5px] font-bold text-white transition hover:bg-[#7C63D8]"
             >
               <Timer className="size-3.5" aria-hidden />
               ابدأ جلسة تركيز
@@ -458,7 +458,7 @@ export default function LeaderboardPage() {
 function Stat({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
     <div className="rounded-2xl border border-white/[0.07] bg-[#0B0D16]/45 px-3 py-2.5">
-      <p className="text-[10px] font-semibold text-white/40">{label}</p>
+      <p className="text-[10px] font-semibold text-white/60">{label}</p>
       <p className="mt-0.5 text-[22px] font-black leading-tight tabular-nums text-white">{value}</p>
       <p className="mt-0.5 truncate text-[9px] text-white/25">{hint}</p>
     </div>

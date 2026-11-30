@@ -45,7 +45,7 @@ export function LessonStatus() {
   return (
     <>
       {title ? (
-        <span className="hidden max-w-[220px] truncate text-[12px] text-white/45 md:block">
+        <span className="hidden max-w-[220px] truncate text-[12px] text-white/65 md:block">
           {title}
         </span>
       ) : null}
@@ -55,7 +55,7 @@ export function LessonStatus() {
             ? 'bg-[#FB7E5B]/15 text-[#FFB59B]'
             : status === 'paused'
               ? 'bg-[#FFD84D]/12 text-[#FFE9A3]'
-              : 'bg-white/[0.06] text-white/45'
+              : 'bg-white/[0.06] text-white/65'
         }`}
       >
         <span

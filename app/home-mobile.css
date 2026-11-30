@@ -115,6 +115,9 @@
   font-weight: 650;
   margin: 22px 0 0;
   text-align: center;
+  /* No color class on the element: without this it inherits the light-theme
+     foreground from <body> and paints near-black on the dark page. */
+  color: var(--foreground);
 }
 .home-page[data-mobile='true'] .home-slogan {
   margin: 10px 0 auto;

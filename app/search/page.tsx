@@ -108,20 +108,20 @@ export default function SearchPage() {
         <div className="mx-auto w-full max-w-[980px]">
           <div className="flex items-center gap-2">
             <div className="flex flex-1 items-center gap-2.5 rounded-2xl border border-white/10 bg-[#12141F] px-4 py-3 transition focus-within:border-[#9178E6]/50">
-              <Search className="size-4.5 shrink-0 text-white/40" aria-hidden />
+              <Search className="size-4.5 shrink-0 text-white/60" aria-hidden />
               <input
                 value={value}
                 onChange={(event) => setValue(event.target.value.slice(0, 200))}
                 placeholder={t('sections.search.placeholder')}
                 aria-label={t('sections.search.title')}
-                className="w-full bg-transparent text-[14px] text-white outline-none placeholder:text-white/35"
+                className="w-full bg-transparent text-[14px] text-white outline-none placeholder:text-white/60"
               />
             </div>
             {value.trim() ? (
               <Link
                 href={askHref}
                 aria-label="اسأل دارس"
-                className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-2xl bg-[#9178E6] px-3.5 text-[12px] font-bold text-white transition hover:bg-[#7C63D8]"
+                className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-2xl bg-[#7a5ad6] px-3.5 text-[12px] font-bold text-white transition hover:bg-[#7C63D8]"
               >
                 اسأل دارس
                 <ArrowLeft className="size-3.5" aria-hidden />
@@ -131,7 +131,7 @@ export default function SearchPage() {
 
           {!value.trim() ? (
             <>
-              <p className="mt-6 text-center text-[11px] font-semibold text-white/35">
+              <p className="mt-6 text-center text-[11px] font-semibold text-white/60">
                 {t('sections.search.trending')}
               </p>
               <div className="mt-3 flex flex-wrap justify-center gap-2">
@@ -151,7 +151,7 @@ export default function SearchPage() {
           ) : null}
 
           <div className="mt-6 flex items-center justify-between gap-2">
-            <p className="text-[11px] font-semibold text-white/40">
+            <p className="text-[11px] font-semibold text-white/60">
               {query ? `نتايج «${value.trim()}»` : 'آخر نشاط ليك'}
             </p>
             {hydrated && visible.length > 0 ? (
@@ -169,7 +169,7 @@ export default function SearchPage() {
               <h2 className="mt-4 text-[15px] font-bold text-white">
                 {query ? 'مفيش حاجة مطابقة في نشاطك' : 'لسه مفيش نشاط محفوظ'}
               </h2>
-              <p className="mx-auto mt-2 max-w-sm text-[12px] leading-6 text-white/45">
+              <p className="mx-auto mt-2 max-w-sm text-[12px] leading-6 text-white/65">
                 {query
                   ? 'جرّب كلمة تانية، أو اسأل دارس نفس السؤال على السبورة.'
                   : 'أول درس أو خطة أو اختبار هيتسجل هنا تلقائيًا — وكل درس بيتحفظ بسبورته عشان تفتحه تاني من غير إعادة توليد.'}

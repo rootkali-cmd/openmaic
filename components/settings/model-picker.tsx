@@ -379,7 +379,13 @@ export function ModelPicker({
     return null;
   })();
 
-  const selectedLabel = selectedEntry?.model.name ?? value?.modelId ?? '';
+  // A model outside the picker's catalogue resolves to no entry. Its raw id
+  // is an upstream identifier the product does not show, so the pill falls
+  // back to the placeholder instead of leaking `provider/model`.
+  const selectedLabel = selectedEntry?.model.name ?? '';
+  const resolvedLabel = selectedEntry
+    ? `${selectedEntry.group.name} / ${selectedEntry.model.name}`
+    : null;
   const thinkingBadge = selectedEntry?.model.thinking
     ? formatCompactThinkingValue(
         getThinkingDisplayValue(selectedEntry.model.thinking, thinkingConfig),
@@ -402,7 +408,7 @@ export function ModelPicker({
       <PopoverTrigger asChild>
         <button
           disabled={disabled}
-          aria-label={ariaLabel}
+          aria-label={resolvedLabel ?? (value ? (placeholder ?? '') : (ariaLabel ?? ''))}
           className={cn(
             'inline-flex min-w-0 items-center gap-1.5 text-[11px] font-medium transition-colors',
             'hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
@@ -411,10 +417,12 @@ export function ModelPicker({
             className,
           )}
         >
-          {value ? (
+          {value && selectedEntry ? (
             <>
               {selectedEntry && <ProviderLogo group={selectedEntry.group} className="size-4" />}
-              <span className="min-w-0 flex-1 truncate text-left font-mono">{selectedLabel}</span>
+              <span className="min-w-0 flex-1 truncate text-left font-mono text-foreground">
+                {selectedLabel}
+              </span>
               {thinkingBadge && (
                 <span className="shrink-0 rounded-full bg-violet-100 px-1.5 py-0.5 text-[9px] font-semibold leading-none text-violet-700 dark:bg-violet-900/40 dark:text-violet-200">
                   {thinkingBadge}
@@ -491,7 +499,9 @@ export function ModelPicker({
             >
               <CornerDownRight className="size-3.5 shrink-0 text-primary" />
               <span className="min-w-0 flex-1">
-                <span className="block text-xs font-medium leading-tight">{followLabel}</span>
+                <span className="block text-xs font-medium leading-tight text-foreground">
+                  {followLabel}
+                </span>
                 {followNote && (
                   <span className="mt-0.5 block truncate font-mono text-[10px] text-muted-foreground">
                     {followNote}
@@ -549,7 +559,9 @@ export function ModelPicker({
                     >
                       <ProviderLogo group={group} className="size-4" />
                       <div className="min-w-0 flex-1">
-                        <div className="truncate font-mono text-xs font-medium">{model.name}</div>
+                        <div className="truncate font-mono text-xs font-medium text-foreground">
+                          {model.name}
+                        </div>
                         {model.id !== model.name && (
                           <div className="truncate font-mono text-[10px] text-muted-foreground">
                             {model.id}

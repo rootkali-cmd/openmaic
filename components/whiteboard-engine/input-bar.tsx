@@ -141,7 +141,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
                 <p className="truncate text-[11px] font-semibold text-white/70">
                   {reading ? 'بنجهز الصورة…' : image?.name}
                 </p>
-                <p className="text-[9.5px] text-white/35">
+                <p className="text-[9.5px] text-white/60">
                   {reading ? 'هنضغطها قبل الإرسال' : 'المدرس هيقرا الصورة ويشرحها'}
                 </p>
               </div>
@@ -149,7 +149,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
                 type="button"
                 onClick={() => setImage(null)}
                 aria-label="إزالة الصورة"
-                className="grid size-7 shrink-0 place-items-center rounded-full text-white/40 transition hover:bg-white/[0.08] hover:text-white"
+                className="grid size-7 shrink-0 place-items-center rounded-full text-white/60 transition hover:bg-white/[0.08] hover:text-white"
               >
                 <X className="size-3.5" aria-hidden />
               </button>
@@ -171,7 +171,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
               onClick={() => fileRef.current?.click()}
               disabled={reading}
               className={`grid size-9 shrink-0 place-items-center rounded-full transition hover:bg-white/[0.06] disabled:opacity-40 ${
-                image ? 'text-[#B9A8FF]' : 'text-white/40'
+                image ? 'text-[#B9A8FF]' : 'text-white/60'
               }`}
             >
               <ImagePlus className="size-4.5" aria-hidden />
@@ -189,7 +189,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
                 }
               }}
               placeholder={isListening ? t('wb.listening') : t('wb.placeholder')}
-              className="max-h-32 min-h-9 flex-1 resize-none bg-transparent py-2 text-[13.5px] leading-6 text-white outline-none placeholder:text-white/35"
+              className="max-h-32 min-h-9 flex-1 resize-none bg-transparent py-2 text-[13.5px] leading-6 text-white outline-none placeholder:text-white/60"
             />
 
             <button
@@ -200,7 +200,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
               title={muted ? t('wb.voiceOff') : t('wb.voiceOn')}
               className={`grid size-9 shrink-0 place-items-center rounded-full transition ${
                 muted
-                  ? 'text-white/40 hover:bg-white/[0.06]'
+                  ? 'text-white/60 hover:bg-white/[0.06]'
                   : 'bg-[#9178E6]/15 text-[#B9A8FF] hover:bg-[#9178E6]/25'
               }`}
             >
@@ -228,14 +228,16 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
               onClick={submit}
               disabled={(!value.trim() && !image) || busy || reading}
               aria-label={t('wb.send')}
-              className="grid size-9 shrink-0 place-items-center rounded-full bg-[#9178E6] text-white transition hover:bg-[#7C63D8] disabled:bg-white/[0.08] disabled:text-white/30"
+              className="grid size-9 shrink-0 place-items-center rounded-full bg-[#7a5ad6] text-white transition hover:bg-[#7C63D8] disabled:bg-white/[0.08] disabled:text-white/50"
             >
               <Send className="size-4.5 -scale-x-100" aria-hidden />
             </button>
           </div>
         </div>
 
-        <p className="mt-2 text-center text-[10.5px] text-white/35">
+        {/* Sits on the whiteboard sheet (light lavender), not on the dark
+            composer, so it needs a dark colour to stay readable. */}
+        <p className="mt-2 text-center text-[10.5px] text-[#090c18]/70">
           {attachError
             ? attachError
             : busy

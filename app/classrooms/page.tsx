@@ -977,7 +977,7 @@ function HomePage() {
               data-testid="home-requirement"
               aria-label={t('home.mobilePlaceholder')}
               placeholder={t(mobile ? 'home.mobilePlaceholder' : 'upload.requirementPlaceholder')}
-              className="w-full resize-none border-0 bg-transparent px-4 pt-1 pb-2 text-[13px] leading-relaxed placeholder:text-muted-foreground/40 focus:outline-none min-h-[140px] max-h-[300px]"
+              className="w-full resize-none border-0 bg-transparent px-4 pt-1 pb-2 text-[13px] leading-relaxed placeholder:text-muted-foreground/80 focus:outline-none min-h-[140px] max-h-[300px]"
               value={form.requirement}
               onChange={(e) => updateForm('requirement', e.target.value)}
               onKeyDown={handleKeyDown}
@@ -1062,7 +1062,7 @@ function HomePage() {
                   'home-send shrink-0 h-8 rounded-lg flex items-center justify-center gap-1.5 transition-all px-3',
                   canGenerate && !preparingGenerate
                     ? 'bg-primary text-primary-foreground hover:opacity-90 shadow-sm cursor-pointer'
-                    : 'bg-muted text-muted-foreground/40 cursor-not-allowed',
+                    : 'bg-muted text-muted-foreground cursor-not-allowed',
                 )}
               >
                 <span className="text-xs font-medium">
@@ -1253,7 +1253,7 @@ function HomePage() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.12, ease: 'easeOut' }}
-                  className="flex items-center justify-center size-6 rounded-full text-muted-foreground/50 hover:text-foreground/70 hover:bg-muted/50 transition-colors cursor-pointer"
+                  className="flex items-center justify-center size-6 rounded-full text-muted-foreground/75 hover:text-foreground/70 hover:bg-muted/50 transition-colors cursor-pointer"
                 >
                   <Search className="size-3.5" />
                 </motion.button>
@@ -1298,7 +1298,7 @@ function HomePage() {
                       }}
                       placeholder={t('classroom.searchPlaceholder')}
                       aria-label={t('classroom.searchAriaLabel')}
-                      className="h-7 pl-3 placeholder:text-muted-foreground/50"
+                      className="h-7 pl-3 placeholder:text-muted-foreground/75"
                     />
                     {searchQuery && (
                       <InputGroupButton
@@ -1685,7 +1685,7 @@ function HomePage() {
       )}
 
       {/* Footer — flows with content, at the very end */}
-      <div className="home-footer mt-auto pt-12 pb-4 text-center text-xs text-muted-foreground/40">
+      <div className="home-footer mt-auto pt-12 pb-4 text-center text-xs text-muted-foreground/80">
         Darsak AI · v4
       </div>
     </div>
@@ -1807,7 +1807,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                   <span className="text-[13px] font-semibold text-foreground/85 group-hover:text-foreground transition-colors">
                     {t('home.greetingWithName', { name: displayName })}
                   </span>
-                  <ChevronDown className="size-3 text-muted-foreground/30 group-hover:text-muted-foreground/60 transition-colors shrink-0" />
+                  <ChevronDown className="size-3 text-muted-foreground/60 group-hover:text-muted-foreground/60 transition-colors shrink-0" />
                 </span>
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={4}>
@@ -1880,7 +1880,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                         onBlur={commitName}
                         maxLength={20}
                         placeholder={t('profile.defaultNickname')}
-                        className="flex-1 min-w-0 h-6 bg-transparent border-b border-border/80 text-[13px] font-semibold text-foreground outline-none placeholder:text-muted-foreground/40"
+                        className="flex-1 min-w-0 h-6 bg-transparent border-b border-border/80 text-[13px] font-semibold text-foreground outline-none placeholder:text-muted-foreground/80"
                       />
                       <button
                         onClick={commitName}
@@ -1900,7 +1900,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                       <span className="text-[13px] font-semibold text-foreground/85 group-hover/name:text-foreground transition-colors">
                         {displayName}
                       </span>
-                      <Pencil className="size-2.5 text-muted-foreground/30 opacity-0 group-hover/name:opacity-100 transition-opacity" />
+                      <Pencil className="size-2.5 text-muted-foreground/60 opacity-0 group-hover/name:opacity-100 transition-opacity" />
                     </span>
                   )}
                 </div>
@@ -1911,7 +1911,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                   animate={{ opacity: 1, y: 0 }}
                   className="shrink-0 size-6 rounded-full flex items-center justify-center hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
                 >
-                  <ChevronUp className="size-3.5 text-muted-foreground/50" />
+                  <ChevronUp className="size-3.5 text-muted-foreground/75" />
                 </motion.div>
               </div>
 
@@ -1949,7 +1949,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                             'hover:scale-110 active:scale-95',
                             isCustomAvatar(avatar)
                               ? 'ring-2 ring-violet-400 dark:ring-violet-500 ring-offset-0 border-violet-300 dark:border-violet-600 bg-violet-50 dark:bg-violet-900/30'
-                              : 'border-muted-foreground/30 text-muted-foreground/50 hover:border-muted-foreground/50',
+                              : 'border-muted-foreground/30 text-muted-foreground/75 hover:border-muted-foreground/50',
                           )}
                           onClick={() => avatarInputRef.current?.click()}
                           title={t('profile.uploadAvatar')}
@@ -2265,7 +2265,7 @@ function ClassroomCard({
               onBlur={commitRename}
               maxLength={100}
               placeholder={t('classroom.renamePlaceholder')}
-              className="w-full bg-transparent border-b border-violet-400/60 text-[15px] font-medium text-foreground/90 outline-none placeholder:text-muted-foreground/40"
+              className="w-full bg-transparent border-b border-violet-400/60 text-[15px] font-medium text-foreground/90 outline-none placeholder:text-muted-foreground/80"
             />
           </div>
         ) : (

@@ -214,7 +214,7 @@ export default function TestsPage() {
                   </span>
                   <div>
                     <h1 className="text-[15px] font-black text-white">اختبر نفسك قبل الامتحان</h1>
-                    <p className="text-[11px] text-white/40">
+                    <p className="text-[11px] text-white/60">
                       دارس يكتب أسئلة على أي موضوع ويصحّحها معاك فورًا.
                     </p>
                   </div>
@@ -229,7 +229,7 @@ export default function TestsPage() {
                       if (event.key === 'Enter' && phase === 'setup') void generate();
                     }}
                     placeholder="مثال: قانون نيوتن التاني والحركة"
-                    className="h-11 rounded-xl border border-white/10 bg-[#12141F] px-3.5 text-[13px] text-white outline-none transition placeholder:text-white/30 focus:border-[#9178E6]/60"
+                    className="h-11 rounded-xl border border-white/10 bg-[#12141F] px-3.5 text-[13px] text-white outline-none transition placeholder:text-white/60 focus:border-[#9178E6]/60"
                   />
                 </label>
 
@@ -275,7 +275,7 @@ export default function TestsPage() {
                   type="button"
                   onClick={() => void generate()}
                   disabled={phase === 'loading'}
-                  className="mt-4 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#9178E6] px-5 text-[12.5px] font-bold text-white transition hover:bg-[#7C63D8] disabled:opacity-60"
+                  className="mt-4 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#7a5ad6] px-5 text-[12.5px] font-bold text-white transition hover:bg-[#7C63D8] disabled:opacity-60"
                 >
                   {phase === 'loading' ? (
                     <Loader2 className="size-4 animate-spin" aria-hidden />
@@ -285,7 +285,7 @@ export default function TestsPage() {
                   {phase === 'loading' ? 'بنكتب الأسئلة…' : 'ولّد الاختبار'}
                 </button>
                 {phase === 'loading' ? (
-                  <p className="mt-2 text-[10.5px] text-white/35">
+                  <p className="mt-2 text-[10.5px] text-white/60">
                     الموديل بيكتب أسئلة مخصوصة لموضوعك — ثواني.
                   </p>
                 ) : null}
@@ -303,7 +303,7 @@ export default function TestsPage() {
                         <span className="min-w-0 flex-1 truncate text-[11.5px] text-white/65">
                           {attempt.topic}
                         </span>
-                        <span className="text-[10px] text-white/35">{formatRelative(attempt.at)}</span>
+                        <span className="text-[10px] text-white/60">{formatRelative(attempt.at)}</span>
                         <span className="rounded-full bg-[#00C386]/15 px-2 py-0.5 text-[10px] font-bold text-[#7BE8BE]">
                           {attempt.correct}/{attempt.total}
                         </span>
@@ -355,7 +355,7 @@ export default function TestsPage() {
                           >
                             <span
                               className={`grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold ${
-                                selected ? 'bg-[#9178E6] text-white' : 'bg-white/[0.07] text-white/45'
+                                selected ? 'bg-[#7a5ad6] text-white' : 'bg-white/[0.07] text-white/65'
                               }`}
                             >
                               {['أ', 'ب', 'ج', 'د'][optionIndex]}
@@ -393,7 +393,7 @@ export default function TestsPage() {
                   type="button"
                   onClick={submit}
                   disabled={answeredCount < quiz.questions.length}
-                  className="ms-auto inline-flex h-9 items-center gap-1.5 rounded-full bg-[#00C386] px-4 text-[12px] font-bold text-[#06251a] transition hover:bg-[#23d69c] disabled:bg-white/[0.08] disabled:text-white/30"
+                  className="ms-auto inline-flex h-9 items-center gap-1.5 rounded-full bg-[#00C386] px-4 text-[12px] font-bold text-[#06251a] transition hover:bg-[#23d69c] disabled:bg-white/[0.08] disabled:text-white/50"
                 >
                   <Check className="size-3.5" aria-hidden />
                   صحّح الاختبار
@@ -450,7 +450,7 @@ export default function TestsPage() {
                   </span>
                   <div>
                     <h2 className="text-[13px] font-bold text-white">تحليل نقاط الضعف</h2>
-                    <p className="text-[10.5px] text-white/40">
+                    <p className="text-[10.5px] text-white/60">
                       المدرس بيقرا غلطاتك ويقولك تصلحها إزاي.
                     </p>
                   </div>
@@ -555,7 +555,7 @@ export default function TestsPage() {
                         ) : null}
                       </p>
                       {question.explain ? (
-                        <p className="mt-1 text-[11px] leading-6 text-white/40">{question.explain}</p>
+                        <p className="mt-1 text-[11px] leading-6 text-white/60">{question.explain}</p>
                       ) : null}
                     </li>
                   );

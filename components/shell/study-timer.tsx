@@ -329,7 +329,7 @@ export function StudyTimer() {
             </span>
             <div className="min-w-0">
               <p className="text-[12.5px] font-bold text-white">{t('shell.focus.title')}</p>
-              <p className="text-[10px] text-white/40">{t('shell.focus.sub')}</p>
+              <p className="text-[10px] text-white/60">{t('shell.focus.sub')}</p>
             </div>
           </div>
 
@@ -337,7 +337,7 @@ export function StudyTimer() {
             <p className="text-[34px] font-black tabular-nums leading-none text-white" dir="ltr">
               {formatClock(remaining)}
             </p>
-            <p className="mt-1 text-[10px] text-white/40">
+            <p className="mt-1 text-[10px] text-white/60">
               {finished
                 ? t('shell.focus.done')
                 : state.running
@@ -399,7 +399,7 @@ export function StudyTimer() {
                 +
               </button>
             </div>
-            <p className="mt-2 text-center text-[9.5px] text-white/30">
+            <p className="mt-2 text-center text-[9.5px] text-white/60">
               {t('shell.focus.minHint')}
             </p>
           </div>
