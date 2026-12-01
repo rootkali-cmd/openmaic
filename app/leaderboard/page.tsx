@@ -330,7 +330,7 @@ export default function LeaderboardPage() {
                       </span>
                       <span
                         className={`text-[9px] font-bold ${
-                          item.done ? 'text-[#7BE8BE]' : 'text-white/20'
+                          item.done ? 'text-[#7BE8BE]' : 'text-white/60'
                         }`}
                       >
                         {item.done ? 'تم' : 'لسه'}
@@ -460,7 +460,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint: stri
     <div className="rounded-2xl border border-white/[0.07] bg-[#0B0D16]/45 px-3 py-2.5">
       <p className="text-[10px] font-semibold text-white/60">{label}</p>
       <p className="mt-0.5 text-[22px] font-black leading-tight tabular-nums text-white">{value}</p>
-      <p className="mt-0.5 truncate text-[9px] text-white/25">{hint}</p>
+      <p className="mt-0.5 truncate text-[9px] text-white/60">{hint}</p>
     </div>
   );
 }

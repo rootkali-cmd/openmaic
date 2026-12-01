@@ -155,7 +155,7 @@ export default function SearchPage() {
               {query ? `نتايج «${value.trim()}»` : 'آخر نشاط ليك'}
             </p>
             {hydrated && visible.length > 0 ? (
-              <span className="text-[10px] text-white/25">
+              <span className="text-[10px] text-white/60">
                 {visible.length} نتيجة{lessonCount > 0 ? ` · ${lessonCount} درس` : ''}
               </span>
             ) : null}
