@@ -14,6 +14,14 @@
  *     A host's `authorizeStart` hook may refuse the start last, with its own
  *     status and code (`lib/server/generation-run-hooks`).
  *
+ *     The plan's monthly lecture quota is checked first, before the run is
+ *     created (`lib/server/darsak-quota`): 429 `MONTHLY_QUOTA_EXCEEDED` at
+ *     the plan's limit (1/10/25/50 lectures a month), 429 `RATE_LIMITED` with
+ *     a `Retry-After` past the fair-use burst, fail-closed 503
+ *     `QUOTA_UNAVAILABLE` when the Darsak API cannot be reached, 403
+ *     `PLAN_REQUIRED` for an owner that is no Darsak account while
+ *     `REQUIRE_REGISTERED_USER` is on.
+ *
  *   GET /api/generation-runs?active=1
  *     The owner's active runs (every state but completed and ended), for
  *     course cards, and the owner's `limits` (`maxActive` runs preparing,
@@ -33,6 +41,7 @@ import {
 import { generationRunConfig } from '@/lib/server/generation/run/config';
 import { startGenerationRun, startRefusal } from '@/lib/server/generation/run/start';
 import { listActiveGenerationRuns, runSnapshot } from '@/lib/server/generation/run/store';
+import { admitClassStart, settleClassStart } from '@/lib/server/darsak-quota';
 import { withRequestOwner } from '@/lib/server/identity/with-owner';
 import { createLogger } from '@/lib/logger';
 
@@ -50,14 +59,35 @@ export async function POST(req: NextRequest) {
     const parsed = parseRunInput(body.value);
     if (!parsed.ok) return ownerApiError('INVALID_REQUEST', 400, parsed.message, responseHeaders);
 
+    // Monthly lecture quota (1/10/25/50 by plan): hold a slot before the run
+    // exists, settle it once it starts. Refusals are the Darsak API's answer
+    // relayed — 429 `MONTHLY_QUOTA_EXCEEDED` at the plan's limit, 429
+    // `RATE_LIMITED` with Retry-After past the burst, fail-closed 503.
+    const admission = await admitClassStart(ownerId);
+    if (!admission.allowed) {
+      const response = ownerApiError(
+        admission.refusal.code,
+        admission.refusal.status,
+        admission.refusal.message,
+        responseHeaders,
+      );
+      for (const [key, value] of admission.refusal.headers ?? []) {
+        response.headers.append(key, value);
+      }
+      return response;
+    }
+
     try {
       const run = await startGenerationRun(ownerId, parsed.value, {
         principal,
         request: req,
         origin: 'generation-runs',
       });
+      settleClassStart(admission.grant, 'consume');
       return withOwnerResponseHeaders(apiSuccess({ run: runSnapshot(run) }, 202), responseHeaders);
     } catch (error) {
+      // The run never started: give the held slot back (best-effort).
+      settleClassStart(admission.grant, 'release');
       const refusal = startRefusal(error);
       if (refusal) {
         const response = ownerApiError(

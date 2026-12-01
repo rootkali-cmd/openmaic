@@ -20,6 +20,7 @@ import {
 import { MAX_START_BODY_BYTES, readJsonBody } from '@/lib/server/generation/run/input';
 import { startGenerationRun, startRefusal } from '@/lib/server/generation/run/start';
 import { ownerApiError, withOwnerResponseHeaders } from '@/lib/server/agent-runtime/route-response';
+import { admitClassStart, settleClassStart, type ClassQuotaGrant } from '@/lib/server/darsak-quota';
 import { withRequestOwner } from '@/lib/server/identity/with-owner';
 import { createLogger } from '@/lib/logger';
 
@@ -42,20 +43,43 @@ export async function POST(req: NextRequest) {
     if (!parsed.ok) return ownerApiError(parsed.code, 400, parsed.message, responseHeaders);
     const input = parsed.input;
 
+    // Declared outside the try: a start that throws gives its held slot back.
+    let grant: ClassQuotaGrant | undefined;
+
     try {
       const refused = await requiredModelRefusal(ownerId);
       if (refused) return ownerApiError(refused.code, 400, refused.message, responseHeaders);
+
+      // The same monthly lecture quota as `POST /api/generation-runs`
+      // (`lib/server/darsak-quota`): this route is the Darsak API's front
+      // door, so it must not be a way around the count.
+      const admission = await admitClassStart(ownerId);
+      if (!admission.allowed) {
+        const response = ownerApiError(
+          admission.refusal.code,
+          admission.refusal.status,
+          admission.refusal.message,
+          responseHeaders,
+        );
+        for (const [key, value] of admission.refusal.headers ?? []) {
+          response.headers.append(key, value);
+        }
+        return response;
+      }
+      grant = admission.grant;
 
       const run = await startGenerationRun(ownerId, input, {
         principal,
         request: req,
         origin: 'generate-classroom',
       });
+      settleClassStart(grant, 'consume');
       return withOwnerResponseHeaders(
         apiSuccess(classroomJobView(run, {}, buildRequestOrigin(req)), 202),
         responseHeaders,
       );
     } catch (error) {
+      settleClassStart(grant, 'release');
       const refusal = startRefusal(error);
       if (refusal) {
         const response = ownerApiError(

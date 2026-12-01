@@ -49,6 +49,12 @@ export const API_ERROR_CODES = {
   INTERNAL_ERROR: 'INTERNAL_ERROR',
   ACTIVE_RUN_LIMIT: 'ACTIVE_RUN_LIMIT',
   RUN_STATE_CONFLICT: 'RUN_STATE_CONFLICT',
+  /** The plan's monthly lecture quota is spent (`lib/server/darsak-quota`). */
+  MONTHLY_QUOTA_EXCEEDED: 'MONTHLY_QUOTA_EXCEEDED',
+  /** The quota service could not be reached: the start fails closed. */
+  QUOTA_UNAVAILABLE: 'QUOTA_UNAVAILABLE',
+  /** No registered Darsak account (and therefore no plan) behind the request. */
+  PLAN_REQUIRED: 'PLAN_REQUIRED',
 } as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[keyof typeof API_ERROR_CODES];
