@@ -943,7 +943,7 @@ function HomePage() {
         {/* ── Slogan ── */}
         <p
           className={cn(
-            'home-slogan text-sm text-muted-foreground/60 mb-8',
+            'home-slogan text-sm text-muted-foreground/80 mb-8',
             heroEnter('fade-in duration-300 delay-250'),
           )}
         >
@@ -1200,7 +1200,7 @@ function HomePage() {
               path appears/disappears (entering vs leaving a folder). */}
         <div className="home-library-actions group w-full flex items-center gap-4 h-9">
           <div className="flex-1 h-px bg-border/40 group-hover:bg-border/70 transition-colors" />
-          <div className="shrink-0 flex items-center gap-3 text-[13px] text-muted-foreground/60 select-none">
+          <div className="shrink-0 flex items-center gap-3 text-[13px] text-muted-foreground/80 select-none">
             <button
               onClick={() => {
                 if (currentFolderId) setCurrentFolderId(undefined);
@@ -1375,7 +1375,7 @@ function HomePage() {
               {!hydrated ? (
                 <LibrarySkeleton />
               ) : folders.length === 0 && classrooms.length === 0 && pendingRuns.length === 0 ? (
-                <div className="pt-8 pb-2 text-center text-[13px] text-muted-foreground/60">
+                <div className="pt-8 pb-2 text-center text-[13px] text-muted-foreground/80">
                   {mobile ? (
                     <div className="home-empty-library">
                       <Presentation size={36} strokeWidth={1.4} />
@@ -1394,7 +1394,7 @@ function HomePage() {
                   </p>
                 </div>
               ) : isSearching && filteredClassrooms.length === 0 ? (
-                <div className="pt-8 pb-2 text-center text-[13px] text-muted-foreground/60">
+                <div className="pt-8 pb-2 text-center text-[13px] text-muted-foreground/80">
                   {t('classroom.searchEmpty')}
                 </div>
               ) : (
