@@ -276,6 +276,9 @@ export async function admitClassStart(ownerId: string): Promise<ClassQuotaAdmiss
 
   try {
     const reservation = await reserveClassQuota(clerkUserId);
+    // The plan the run will generate under: warm for the model tier, so the
+    // run's steps never have to call the API for it.
+    rememberPlanForOwner(ownerId, reservation.planCode);
     return { allowed: true, grant: { clerkUserId, reservationId: reservation.reservationId } };
   } catch (error) {
     if (!(error instanceof QuotaError)) {
@@ -293,4 +296,72 @@ export function settleClassStart(
 ): void {
   if (!grant) return;
   void settleClassQuota(grant.clerkUserId, grant.reservationId, phase);
+}
+
+/**
+ * The owner's plan, read for the model tier (`lib/server/plan-tier`).
+ *
+ * The reserve answer already carries it, so the normal path never calls the
+ * API again: a run start warms this cache, and a cold one (a restart, or a
+ * run started before this deployed) is filled by one `GET /api/quota/class`,
+ * cached for ten minutes. An owner whose plan cannot be read answers `null`
+ * and the caller keeps the configured model — quota still blocks the start,
+ * so a failed plan read can never spend a lecture.
+ */
+const PLAN_TTL_MS = 10 * 60_000;
+const planCache = new Map<string, { plan: string; at: number }>();
+
+/** Bound the cache: stale entries go before new ones are refused. */
+function prunePlanCache(): void {
+  if (planCache.size < 5_000) return;
+  const cutoff = Date.now() - PLAN_TTL_MS;
+  for (const [ownerId, entry] of planCache) {
+    if (entry.at < cutoff) planCache.delete(ownerId);
+  }
+  // Still full of live entries: the oldest half goes regardless.
+  if (planCache.size >= 5_000) {
+    const oldest = [...planCache.entries()].sort((a, b) => a[1].at - b[1].at);
+    for (const [ownerId] of oldest.slice(0, Math.floor(oldest.length / 2))) {
+      planCache.delete(ownerId);
+    }
+  }
+}
+
+/** Record the plan a reserve just answered with, for the run's model tier. */
+export function rememberPlanForOwner(ownerId: string, planCode: string | undefined): void {
+  if (!ownerId.startsWith('user:') || !planCode) return;
+  planCache.set(ownerId, { plan: planCode, at: Date.now() });
+  prunePlanCache();
+}
+
+async function fetchPlan(clerkUserId: string): Promise<string | null> {
+  const assertion = await mintAssertion(clerkUserId);
+  const response = await fetch(`${apiBase()}/api/quota/class`, {
+    headers: { authorization: `Bearer ${assertion}` },
+    signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
+  });
+  if (!response.ok) return null;
+  const body = (await response.json().catch(() => null)) as { planCode?: unknown } | null;
+  return typeof body?.planCode === 'string' ? body.planCode : null;
+}
+
+/** The owner's plan code, or null when it cannot be read. */
+export async function planForOwner(ownerId: string): Promise<string | null> {
+  if (!ownerId.startsWith('user:')) return null;
+  const hit = planCache.get(ownerId);
+  if (hit && Date.now() - hit.at < PLAN_TTL_MS) return hit.plan;
+
+  const clerkUserId = ownerId.slice('user:'.length);
+  if (!/^[A-Za-z0-9_-]{3,64}$/.test(clerkUserId)) return null;
+  try {
+    const plan = await fetchPlan(clerkUserId);
+    if (plan) {
+      planCache.set(ownerId, { plan, at: Date.now() });
+      prunePlanCache();
+    }
+    return plan;
+  } catch (error) {
+    log.warn(`Plan lookup for ${ownerId} failed:`, error);
+    return null;
+  }
 }

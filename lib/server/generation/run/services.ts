@@ -84,6 +84,7 @@ import {
 import { LLM_STAGES, type LlmStage } from '@/lib/server/model-routes';
 import { getParallelSceneConcurrency } from '@/lib/server/provider-config';
 import { resolveModel, type ResolvedModel } from '@/lib/server/resolve-model';
+import { applyPlanTier } from '@/lib/server/plan-tier';
 import { storeGeneratedAsset } from '@/lib/server/store-generated-asset';
 import { DEFAULT_WEB_SEARCH_PROVIDER_ID } from '@/lib/web-search/constants';
 import { resolveWebSearchConnection } from '@/lib/server/web-search-config';
@@ -247,7 +248,11 @@ function narrationMimeType(format: string): string | undefined {
 
 /** The model of `stage` for the owner the run works for now (a claim may have moved it). */
 async function stageModel(ownerId: string, stage: LlmStage): Promise<ResolvedModel> {
-  return resolveModel({ stage, workspaceId: await backgroundWorkspaceId(ownerId) });
+  const resolved = await resolveModel({ stage, workspaceId: await backgroundWorkspaceId(ownerId) });
+  // The model tier the owner's plan unlocks (lib/server/plan-tier): null keeps
+  // what the configuration resolved, so a tier that cannot be read never
+  // fails a step.
+  return (await applyPlanTier(ownerId, resolved)) ?? resolved;
 }
 
 /**
