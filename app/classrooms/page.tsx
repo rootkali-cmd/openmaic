@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowUp,
-  Menu,
+  History,
   Plus,
   MoreHorizontal,
   Paperclip,
@@ -48,7 +48,6 @@ import { installPageScrollBoundary } from '@/lib/adaptive/page-scroll-boundary';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { DarsakMascot } from '@/components/mascot/darsak-mascot';
-import { LanguageToggle } from '@/components/language-toggle';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { createLogger } from '@/lib/logger';
 import { Button } from '@/components/ui/button';
@@ -789,7 +788,7 @@ function HomePage() {
           aria-expanded={historyOpen}
           onClick={() => setHistoryOpen(true)}
         >
-          <Menu size={22} />
+          <History size={20} aria-hidden />
         </button>
       )}
       {/* Shared language, theme and desktop settings controls. On a phone the
@@ -923,8 +922,7 @@ function HomePage() {
             <span className="text-[2rem] font-black tracking-tight text-foreground md:text-[2.75rem]">
               Darsak <span className="text-[#9178E6]">AI</span>
             </span>
-            {/* Arabic / English, right next to the brand. */}
-            <LanguageToggle className="ms-1 self-center" />
+            {/* Language is in the shell top bar; don't duplicate it beside the logo. */}
           </div>
           {workbenchEntryEnabled ? (
             <div

@@ -18,7 +18,9 @@ export function ShellTopbar({ title, actions }: { title: string; actions?: React
       <MobileNav />
       {/* `min-w-0 shrink` lets the title truncate instead of pushing the
           trailing controls past the viewport on a narrow phone. */}
-      <h1 className="min-w-0 shrink truncate text-[15px] font-bold text-white">{title}</h1>
+      <h1 className="sr-only min-w-0 shrink truncate text-[15px] font-bold text-white md:not-sr-only">
+        {title}
+      </h1>
 
       <div className="ms-auto flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
         {actions}

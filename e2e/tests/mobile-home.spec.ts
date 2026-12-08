@@ -71,6 +71,35 @@ test('mobile home keeps generation compact and opens the shared library in a dra
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
+test('phone home keeps the intro readable and the composer directly beneath it', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const home = page.getByTestId('home-page');
+  await expect(home).toHaveAttribute('data-mobile', 'true');
+
+  const heading = page.locator('.home-mobile-heading');
+  await expect(heading).toBeVisible();
+  await page.evaluate(() => document.documentElement.classList.add('dark'));
+  await expect(heading).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await page.evaluate(() => document.documentElement.classList.remove('dark'));
+  await expect(heading).toHaveCSS('color', 'rgb(23, 19, 38)');
+
+  // The shell already owns the language toggle; the old brand-row duplicate
+  // made the phone header feel like two stacked navigation bars.
+  await expect(page.getByRole('group', { name: 'لغة الواجهة / Interface language' })).toHaveCount(
+    1,
+  );
+
+  const slogan = page.locator('.home-slogan');
+  const composer = page.locator('.home-input-wrap');
+  const sloganBox = (await slogan.boundingBox())!;
+  const composerBox = (await composer.boundingBox())!;
+  expect(composerBox.y - (sloganBox.y + sloganBox.height)).toBeLessThanOrEqual(36);
+  expect(composerBox.y + composerBox.height).toBeLessThanOrEqual(844);
+});
+
 test('desktop retains the inline course library and import action', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');

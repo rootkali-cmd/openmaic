@@ -43,12 +43,12 @@ export function AppShell({
 
   return (
     <div
-      className="darsak-shell relative h-screen w-full overflow-hidden bg-[#090c18]"
+      className="darsak-shell relative h-dvh w-full overflow-hidden bg-[#090c18]"
       style={{ ['--darsak-rail' as string]: collapsed ? '76px' : '236px' }}
     >
       <ShellSidebar />
       <div
-        className={`flex h-screen flex-col transition-[padding] duration-200 ${
+        className={`flex h-full min-h-0 flex-col transition-[padding] duration-200 ${
           collapsed ? 'md:ps-[76px]' : 'md:ps-[236px]'
         }`}
       >

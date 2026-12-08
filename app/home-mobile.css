@@ -43,7 +43,10 @@
   place-items: center;
   width: 44px;
   height: 44px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
   border-radius: 50%;
+  background: color-mix(in srgb, var(--background) 78%, transparent);
+  color: var(--foreground);
 }
 .home-history-open:active,
 .home-options-open:active {
@@ -87,10 +90,12 @@
   height: 20px;
 }
 .home-page[data-mobile='true'] .home-hero {
-  flex: 1;
+  flex: 1 0 auto;
   min-height: 0;
-  /* reduced top spacing so the chat box isn't pushed DOWN/off-screen */
-  margin: 12px 0 0;
+  justify-content: center;
+  /* Keep the intro and composer together; the old auto spacer on the slogan
+     stretched this block across the whole screen on phones. */
+  margin: clamp(24px, 5dvh, 44px) 0 24px;
   max-width: 760px;
   animation: none;
   transform: none;
@@ -115,13 +120,14 @@
   font-weight: 650;
   margin: 22px 0 0;
   text-align: center;
-  /* No color class on the element: without this it inherits the light-theme
-     foreground from <body> and paints near-black on the dark page. */
-  color: var(--foreground);
+  color: #171326;
+}
+.dark .home-mobile-heading {
+  color: #fff;
 }
 .home-page[data-mobile='true'] .home-slogan {
-  margin: 10px 0 auto;
-  padding: 0 8px 24px;
+  margin: 10px 0 18px;
+  padding: 0 8px;
   font-size: 14px;
   line-height: 22px;
   font-weight: 400;

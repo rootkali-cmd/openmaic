@@ -75,13 +75,18 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const { isSupported: asrSupported, isListening, interimTranscript, startListening, stopListening } =
-    useBrowserASR({
-      language: 'ar-SA',
-      onTranscription: (text) => {
-        setValue((current) => (current ? `${current} ${text}` : text).slice(0, 600));
-      },
-    });
+  const {
+    isSupported: asrSupported,
+    isListening,
+    interimTranscript,
+    startListening,
+    stopListening,
+  } = useBrowserASR({
+    language: 'ar-SA',
+    onTranscription: (text) => {
+      setValue((current) => (current ? `${current} ${text}` : text).slice(0, 600));
+    },
+  });
 
   // Example chips on the empty board fill the box through a page-level event.
   useEffect(() => {
@@ -117,7 +122,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
   }, [value, busy, reading, image, onAsk]);
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center px-4">
+    <div className="wb-input-bar pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center px-4">
       <div className="pointer-events-auto w-full max-w-[720px]">
         <div
           className={`rounded-[26px] border bg-[#12141F]/97 p-2 shadow-[0_26px_60px_-28px_rgba(0,0,0,0.95)] transition ${

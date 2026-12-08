@@ -255,3 +255,13 @@
     transform: translateX(var(--pen-to, 0px));
   }
 }
+/* The question bar is anchored to the shell's dynamic viewport. Keep it above
+   the gesture area on phones with an inset, and give the text/icons a touch
+   more breathing room at the narrowest widths. */
+@media (max-width: 767px) {
+  .wb-input-bar.absolute {
+    bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+    padding-inline-start: max(12px, env(safe-area-inset-left, 0px));
+    padding-inline-end: max(12px, env(safe-area-inset-right, 0px));
+  }
+}
