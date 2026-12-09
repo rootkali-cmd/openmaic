@@ -18,5 +18,11 @@ test('phone whiteboard shell and question bar stay inside the dynamic viewport',
     expect(shellBox.height).toBeCloseTo(height, 0);
     expect(composerBox.y).toBeGreaterThanOrEqual(0);
     expect(composerBox.y + composerBox.height).toBeLessThanOrEqual(height);
+
+    const starter = page.getByTestId('wb-empty-card');
+    await expect(starter).toBeVisible();
+    const starterBox = (await starter.boundingBox())!;
+    expect(starterBox.y).toBeLessThan(height * 0.35);
+    if (height > 500) expect(starterBox.y + starterBox.height).toBeLessThan(composerBox.y);
   }
 });

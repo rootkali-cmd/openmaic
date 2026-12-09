@@ -137,6 +137,8 @@ import {
 
 const log = createLogger('Home');
 
+const MOBILE_HOME_EXAMPLES = ['wb.example.1', 'wb.example.2', 'wb.example.3'] as const;
+
 const RECENT_OPEN_STORAGE_KEY = 'recentClassroomsOpen';
 const INTERACTIVE_MODE_STORAGE_KEY = 'interactiveModeEnabled';
 
@@ -947,6 +949,24 @@ function HomePage() {
         >
           {t(mobile ? 'home.mobileSubtitle' : 'home.slogan')}
         </p>
+
+        {mobile ? (
+          <div className="home-mobile-examples" data-testid="home-mobile-examples">
+            {MOBILE_HOME_EXAMPLES.map((key) => (
+              <button
+                key={key}
+                type="button"
+                className="home-mobile-example"
+                onClick={() => {
+                  updateForm('requirement', t(key));
+                  requestAnimationFrame(() => textareaRef.current?.focus());
+                }}
+              >
+                {t(key)}
+              </button>
+            ))}
+          </div>
+        ) : null}
 
         {/* ── Unified input area ── */}
         <div

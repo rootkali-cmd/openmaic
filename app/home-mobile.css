@@ -92,17 +92,19 @@
 .home-page[data-mobile='true'] .home-hero {
   flex: 1 0 auto;
   min-height: 0;
-  justify-content: center;
-  /* Keep the intro and composer together; the old auto spacer on the slogan
-     stretched this block across the whole screen on phones. */
-  margin: clamp(24px, 5dvh, 44px) 0 24px;
+  justify-content: flex-start;
+  /* Start near the top bar; the composer pins itself to the bottom with
+     margin-top:auto, so the middle stays usable instead of being one
+     stretched hero block. */
+  margin: clamp(16px, 3dvh, 28px) 0 16px;
   max-width: 760px;
   animation: none;
   transform: none;
 }
 .home-page[data-mobile='true'] .home-brand {
-  /* don't push content down to pin the brand; keep everything reachable */
+  align-self: flex-start;
   margin-top: 0;
+  margin-inline-start: 2px;
 }
 .home-page[data-mobile='true'] .home-brand img {
   height: auto;
@@ -119,24 +121,56 @@
   line-height: 32px;
   font-weight: 650;
   margin: 22px 0 0;
-  text-align: center;
+  text-align: start;
+  width: 100%;
   color: #171326;
 }
 .dark .home-mobile-heading {
   color: #fff;
 }
 .home-page[data-mobile='true'] .home-slogan {
-  margin: 10px 0 18px;
-  padding: 0 8px;
+  margin: 10px 0 0;
+  padding: 0;
   font-size: 14px;
   line-height: 22px;
   font-weight: 400;
-  text-align: center;
+  text-align: start;
+  width: 100%;
   color: var(--muted-foreground);
   animation: none;
 }
+.home-mobile-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin-top: 20px;
+}
+.home-mobile-example {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--background) 72%, transparent);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: start;
+}
+.home-mobile-example:active {
+  transform: scale(0.98);
+}
+.home-mobile-example:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 .home-page[data-mobile='true'] .home-input-wrap {
   flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 16px;
   animation: none;
   transform: none;
 }

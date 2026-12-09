@@ -71,7 +71,7 @@ test('mobile home keeps generation compact and opens the shared library in a dra
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test('phone home keeps the intro readable and the composer directly beneath it', async ({
+test('phone home starts at the top, offers examples, and pins the composer low', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -92,12 +92,18 @@ test('phone home keeps the intro readable and the composer directly beneath it',
     1,
   );
 
-  const slogan = page.locator('.home-slogan');
+  const headingBox = (await heading.boundingBox())!;
+  expect(headingBox.y).toBeLessThan(280);
+
+  const example = page.getByTestId('home-mobile-examples').getByRole('button').first();
+  await expect(example).toBeVisible();
+  await example.tap();
+  await expect(page.getByTestId('home-requirement')).not.toHaveValue('');
+
   const composer = page.locator('.home-input-wrap');
-  const sloganBox = (await slogan.boundingBox())!;
   const composerBox = (await composer.boundingBox())!;
-  expect(composerBox.y - (sloganBox.y + sloganBox.height)).toBeLessThanOrEqual(36);
   expect(composerBox.y + composerBox.height).toBeLessThanOrEqual(844);
+  expect(composerBox.y + composerBox.height).toBeGreaterThan(760);
 });
 
 test('desktop retains the inline course library and import action', async ({ page }) => {

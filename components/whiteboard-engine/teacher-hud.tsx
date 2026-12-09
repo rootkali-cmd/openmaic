@@ -68,7 +68,7 @@ function HudButton({
       aria-pressed={active}
       disabled={disabled}
       onClick={onClick}
-      className={`grid size-9 shrink-0 place-items-center rounded-full transition disabled:opacity-30 ${
+      className={`grid size-11 shrink-0 place-items-center rounded-full transition disabled:opacity-30 ${
         active
           ? 'bg-white/[0.12] text-white hover:bg-white/[0.18]'
           : 'bg-white/[0.06] text-white/55 hover:bg-white/[0.1] hover:text-white/85'
@@ -98,7 +98,7 @@ export function TeacherHud() {
         active={!muted}
         onClick={() => setMuted(!muted)}
       >
-        {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
+        {muted ? <VolumeX className="size-5" /> : <Volume2 className="size-5" />}
       </HudButton>
 
       <HudButton
@@ -106,7 +106,7 @@ export function TeacherHud() {
         disabled={!canControl}
         onClick={toggle}
       >
-        {status === 'paused' ? <Play className="size-4" /> : <Pause className="size-4" />}
+        {status === 'paused' ? <Play className="size-5" /> : <Pause className="size-5" />}
       </HudButton>
 
       <HudButton
@@ -114,7 +114,7 @@ export function TeacherHud() {
         active={follow}
         onClick={() => setFollow(!follow)}
       >
-        <Crosshair className={`size-4 ${follow ? 'text-[#9178E6]' : ''}`} />
+        <Crosshair className={`size-5 ${follow ? 'text-[#9178E6]' : ''}`} />
       </HudButton>
 
       <TeacherAvatar speaking={speaking && !muted} />

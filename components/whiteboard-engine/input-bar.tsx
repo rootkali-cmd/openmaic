@@ -154,7 +154,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
                 type="button"
                 onClick={() => setImage(null)}
                 aria-label="إزالة الصورة"
-                className="grid size-7 shrink-0 place-items-center rounded-full text-white/60 transition hover:bg-white/[0.08] hover:text-white"
+                className="grid size-10 shrink-0 place-items-center rounded-full text-white/60 transition hover:bg-white/[0.08] hover:text-white"
               >
                 <X className="size-3.5" aria-hidden />
               </button>
@@ -175,11 +175,11 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
               title={t('wb.attach')}
               onClick={() => fileRef.current?.click()}
               disabled={reading}
-              className={`grid size-9 shrink-0 place-items-center rounded-full transition hover:bg-white/[0.06] disabled:opacity-40 ${
+              className={`grid size-11 shrink-0 place-items-center rounded-full transition hover:bg-white/[0.06] disabled:opacity-40 ${
                 image ? 'text-[#B9A8FF]' : 'text-white/60'
               }`}
             >
-              <ImagePlus className="size-4.5" aria-hidden />
+              <ImagePlus className="size-5" aria-hidden />
             </button>
 
             <textarea
@@ -194,7 +194,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
                 }
               }}
               placeholder={isListening ? t('wb.listening') : t('wb.placeholder')}
-              className="max-h-32 min-h-9 flex-1 resize-none bg-transparent py-2 text-[13.5px] leading-6 text-white outline-none placeholder:text-white/60"
+              className="max-h-32 min-h-11 min-w-0 flex-1 resize-none bg-transparent py-2.5 text-base leading-6 text-white outline-none placeholder:text-white/60 sm:text-[13.5px]"
             />
 
             <button
@@ -203,13 +203,13 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
               aria-pressed={!muted}
               onClick={() => setMuted(!muted)}
               title={muted ? t('wb.voiceOff') : t('wb.voiceOn')}
-              className={`grid size-9 shrink-0 place-items-center rounded-full transition ${
+              className={`grid size-11 shrink-0 place-items-center rounded-full transition ${
                 muted
                   ? 'text-white/60 hover:bg-white/[0.06]'
                   : 'bg-[#9178E6]/15 text-[#B9A8FF] hover:bg-[#9178E6]/25'
               }`}
             >
-              {muted ? <VolumeX className="size-4.5" /> : <Volume2 className="size-4.5" />}
+              {muted ? <VolumeX className="size-5" /> : <Volume2 className="size-5" />}
             </button>
 
             {asrSupported ? (
@@ -218,13 +218,13 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
                 aria-label={isListening ? t('wb.micStop') : t('wb.mic')}
                 aria-pressed={isListening}
                 onClick={() => (isListening ? stopListening() : startListening())}
-                className={`grid size-9 shrink-0 place-items-center rounded-full transition ${
+                className={`grid size-11 shrink-0 place-items-center rounded-full transition ${
                   isListening
                     ? 'bg-[#FB7E5B] text-[#2E0F06] shadow-[0_0_0_4px_rgba(251,126,91,0.25)]'
                     : 'text-white/55 hover:bg-white/[0.06] hover:text-white'
                 }`}
               >
-                {isListening ? <MicOff className="size-4.5" /> : <Mic className="size-4.5" />}
+                {isListening ? <MicOff className="size-5" /> : <Mic className="size-5" />}
               </button>
             ) : null}
 
@@ -233,16 +233,16 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
               onClick={submit}
               disabled={(!value.trim() && !image) || busy || reading}
               aria-label={t('wb.send')}
-              className="grid size-9 shrink-0 place-items-center rounded-full bg-[#7a5ad6] text-white transition hover:bg-[#7C63D8] disabled:bg-white/[0.08] disabled:text-white/50"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-[#7a5ad6] text-white transition hover:bg-[#7C63D8] disabled:bg-white/[0.08] disabled:text-white/50"
             >
-              <Send className="size-4.5 -scale-x-100" aria-hidden />
+              <Send className="size-5 -scale-x-100" aria-hidden />
             </button>
           </div>
         </div>
 
         {/* Sits on the whiteboard sheet (light lavender), not on the dark
             composer, so it needs a dark colour to stay readable. */}
-        <p className="mt-2 text-center text-[10.5px] text-[#090c18]/70">
+        <p className="mt-2 text-center text-[12px] leading-5 text-[#090c18]/75">
           {attachError
             ? attachError
             : busy

@@ -288,9 +288,7 @@ export function BoardView() {
   /* The pen is derived from the newest element, never stored. It starts at
      the far edge of that element and sweeps across it (right→left for text,
      left→right for shapes), so the reveal reads as live handwriting. */
-  const penElement = lastRevealedId
-    ? elements.find((el) => el.id === lastRevealedId)
-    : undefined;
+  const penElement = lastRevealedId ? elements.find((el) => el.id === lastRevealedId) : undefined;
   const penBox = lastRevealedId ? resolveBBox(elements, lastRevealedId) : null;
   const penVisible = Boolean(penBox) && status === 'playing';
   const penX = penBox ? penBox.x + penBox.w : 0;
@@ -368,9 +366,7 @@ export function BoardView() {
             </span>
             <p className="text-[15px] font-semibold text-[#3D315E]">{t('wb.status.loading')}</p>
             <p className="flex items-center gap-1.5 text-[12px] text-[#3D315E]/55">
-              <span>
-                {waitedSeconds >= 18 ? t('wb.loadingSlow') : t('wb.loadingHint')}
-              </span>
+              <span>{waitedSeconds >= 18 ? t('wb.loadingSlow') : t('wb.loadingHint')}</span>
               <span className="flex gap-1" aria-hidden>
                 <span className="wb-wait-dot size-1 rounded-full bg-[#5B3FC7]/60" />
                 <span className="wb-wait-dot size-1 rounded-full bg-[#5B3FC7]/60" />
@@ -382,32 +378,41 @@ export function BoardView() {
       ) : null}
 
       {empty && status !== 'loading' ? (
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center">
-          <p
-            className="wb-hand max-w-xl text-[clamp(1.5rem,3vw,2.2rem)] italic leading-relaxed text-[#3D315E]/90"
-            style={{ fontFamily: "'Caveat', 'Aref Ruqaa', cursive" }}
+        <div className="pointer-events-none absolute inset-0 flex justify-center overflow-y-auto px-4 pb-40 pt-[max(4.75rem,12dvh)] sm:px-6 sm:pb-44">
+          <section
+            data-testid="wb-empty-card"
+            aria-label={t('wb.empty.title')}
+            className="pointer-events-auto h-fit w-full max-w-[34rem] rounded-[28px] border border-[#3D315E]/10 bg-white/90 p-5 text-center shadow-[0_24px_60px_-30px_rgba(61,49,94,0.55)] backdrop-blur-sm sm:p-7"
           >
-            {t('wb.empty.title')}
-          </p>
-          <div className="pointer-events-auto flex flex-wrap justify-center gap-2">
-            {(['wb.example.1', 'wb.example.2', 'wb.example.3'] as const).map((key) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() =>
-                  window.dispatchEvent(new CustomEvent('wb-example', { detail: t(key) }))
-                }
-                className="rounded-full border border-[#5B3FC7]/20 bg-white/85 px-4 py-2 text-[12px] font-medium text-[#3D315E]/85 transition hover:border-[#5B3FC7]/45 hover:bg-white"
-              >
-                {t(key)}
-              </button>
-            ))}
-          </div>
+            <p
+              className="wb-hand mx-auto max-w-xl text-[clamp(1.45rem,3vw,2.15rem)] italic leading-relaxed text-[#3D315E]/90"
+              style={{ fontFamily: "'Caveat', 'Aref Ruqaa', cursive" }}
+            >
+              {t('wb.empty.title')}
+            </p>
+            <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-[#3D315E]/65 [@media(max-height:500px)]:hidden">
+              {t('wb.empty.hint')}
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+              {(['wb.example.1', 'wb.example.2', 'wb.example.3'] as const).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(new CustomEvent('wb-example', { detail: t(key) }))
+                  }
+                  className="flex min-h-11 w-full items-center justify-start rounded-2xl border border-[#5B3FC7]/20 bg-white/85 px-4 py-2.5 text-start text-[13px] font-medium leading-6 text-[#3D315E]/85 transition hover:border-[#5B3FC7]/45 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FC7]/60 active:scale-[0.99] [@media(max-height:500px)]:w-auto [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:justify-center [@media(max-height:500px)]:text-center"
+                >
+                  {t(key)}
+                </button>
+              ))}
+            </div>
+          </section>
         </div>
       ) : null}
 
       {/* board controls — quiet, frosted, out of the content's way */}
-      <div className="absolute bottom-4 left-4 z-20 flex items-center gap-0.5 rounded-full border border-[#3D315E]/10 bg-white/90 p-1 shadow-[0_12px_30px_-18px_rgba(61,49,94,0.6)]">
+      <div className="absolute left-4 top-4 z-20 flex items-center gap-0.5 rounded-full border border-[#3D315E]/10 bg-white/90 p-1 shadow-[0_12px_30px_-18px_rgba(61,49,94,0.6)] sm:bottom-4 sm:top-auto">
         <BoardButton
           label={t('wb.undo')}
           disabled={!canUndo}
@@ -451,7 +456,7 @@ function BoardButton({
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className={`grid size-8 place-items-center rounded-full transition disabled:opacity-25 ${
+      className={`grid size-10 place-items-center rounded-full transition disabled:opacity-25 ${
         danger
           ? 'text-[#B23A18] hover:bg-[#FB7E5B]/15'
           : 'text-[#4A3F6B] hover:bg-[#5B3FC7]/10 hover:text-[#5B3FC7]'
