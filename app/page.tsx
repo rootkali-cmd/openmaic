@@ -120,21 +120,21 @@ export default function TutorPage() {
   const chips: { key: string; icon: ReactNode; href?: string }[] = [
     {
       key: 'tutor.boardChip',
-      icon: <GraduationCap className="size-4 text-[#9178E6]" aria-hidden />,
+      icon: <GraduationCap className="size-4 text-white/70" aria-hidden />,
     },
     {
       key: 'tutor.upload',
-      icon: <ImagePlus className="size-4 text-[#5FA0FC]" aria-hidden />,
+      icon: <ImagePlus className="size-4 text-white/70" aria-hidden />,
       href: '/whiteboard',
     },
     {
       key: 'tutor.notes',
-      icon: <FileText className="size-4 text-[#00C386]" aria-hidden />,
+      icon: <FileText className="size-4 text-white/70" aria-hidden />,
       href: '/plans',
     },
     {
       key: 'tutor.quiz',
-      icon: <ListChecks className="size-4 text-[#E879C0]" aria-hidden />,
+      icon: <ListChecks className="size-4 text-white/70" aria-hidden />,
       href: '/tests',
     },
   ];
@@ -143,7 +143,7 @@ export default function TutorPage() {
 
   const askBar = (
     <div className="w-full">
-      <div className="flex items-end gap-2 rounded-[26px] border border-white/10 bg-[#12141F]/95 p-2.5 shadow-[0_26px_60px_-28px_rgba(0,0,0,0.95)] backdrop-blur-xl transition focus-within:border-[#9178E6]/50">
+      <div className="flex items-end gap-2 rounded-[26px] border border-white/10 bg-[#121212] p-2.5 transition-colors focus-within:border-[#9178e6]/50">
         <textarea
           rows={1}
           value={value}
@@ -164,9 +164,9 @@ export default function TutorPage() {
           disabled={!value.trim() || busy}
           aria-label={t('tutor.send')}
           title={t('tutor.send')}
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-[#7a5ad6] text-white transition hover:bg-[#7C63D8] disabled:bg-white/[0.08] disabled:text-white/50"
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-black transition hover:bg-white/85 disabled:bg-white/[0.08] disabled:text-white/50"
         >
-          <ArrowUp className="size-4.5" aria-hidden />
+          <ArrowUp className="size-5" aria-hidden />
         </button>
       </div>
 
@@ -175,7 +175,7 @@ export default function TutorPage() {
           {chips.map((chip) => {
             const label = t(chip.key);
             const className =
-              'flex items-center gap-2 rounded-full border border-[#9178E6]/40 bg-[#9178E6]/12 px-3.5 py-2 text-[12px] font-semibold text-white transition hover:border-[#9178E6]/70 hover:bg-[#9178E6]/20';
+              'flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-[12px] font-semibold text-white transition hover:border-white/20 hover:bg-white/[0.08]';
             return chip.href ? (
               <Link key={chip.key} href={chip.href} className={className}>
                 {chip.icon}
@@ -209,13 +209,13 @@ export default function TutorPage() {
             <h2 className="text-[clamp(1.5rem,3vw,2.1rem)] font-black leading-snug text-white">
               {greeting}
             </h2>
-            <p className="mt-2.5 max-w-md text-[13.5px] leading-7 text-white/50">
+            <p className="mt-2.5 max-w-md text-[13.5px] leading-7 text-white/65">
               {t('tutor.subtitle')}
             </p>
 
             <div className="mt-8 w-full">{askBar}</div>
 
-            <p className="mt-3 text-[10.5px] leading-5 text-white/65">{t('tutor.soonHint')}</p>
+            <p className="mt-3 text-[12px] leading-5 text-white/55">{t('tutor.soonHint')}</p>
           </div>
         </div>
       ) : (
@@ -225,16 +225,16 @@ export default function TutorPage() {
               {messages.map((message) =>
                 message.role === 'user' ? (
                   <div key={message.id} className="flex max-w-[85%] flex-col gap-1 self-end">
-                    <span className="px-1 text-[10px] font-semibold text-white/60">
+                    <span className="px-1 text-[12px] font-semibold text-white/60">
                       {t('tutor.you')}
                     </span>
-                    <div className="rounded-2xl rounded-ee-md bg-[#7a5ad6] px-4 py-2.5 text-[13.5px] leading-7 text-white shadow-[0_10px_24px_-14px_rgba(145,120,230,0.9)]">
+                    <div className="rounded-2xl rounded-ee-md bg-white px-4 py-2.5 text-[13.5px] leading-7 text-black">
                       {message.text}
                     </div>
                   </div>
                 ) : (
                   <div key={message.id} className="flex max-w-[88%] flex-col gap-1 self-start">
-                    <span className="px-1 text-[10px] font-semibold text-[#9178E6]">
+                    <span className="px-1 text-[12px] font-semibold text-white/50">
                       {t('tutor.teacher')}
                     </span>
                     <div className="rounded-2xl rounded-es-md border border-white/[0.06] bg-white/[0.05] px-4 py-3 text-[13.5px] leading-7 text-white/85">
@@ -243,7 +243,7 @@ export default function TutorPage() {
                         <button
                           type="button"
                           onClick={() => openBoard(message.question)}
-                          className="mt-2.5 flex items-center gap-1.5 rounded-full border border-[#9178E6]/35 bg-[#9178E6]/12 px-3 py-1.5 text-[11.5px] font-semibold text-[#C8BBFF] transition hover:border-[#9178E6]/70 hover:bg-[#9178E6]/20 hover:text-white"
+                          className="mt-2.5 flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-[12px] font-semibold text-white/80 transition hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
                         >
                           <PenLine className="size-3.5" aria-hidden />
                           {t('tutor.openBoard')}
@@ -256,7 +256,7 @@ export default function TutorPage() {
 
               {busy ? (
                 <div className="flex flex-col gap-1 self-start">
-                  <span className="px-1 text-[10px] font-semibold text-[#9178E6]">
+                  <span className="px-1 text-[12px] font-semibold text-white/50">
                     {t('tutor.teacher')}
                   </span>
                   <div className="flex items-center gap-1.5 rounded-2xl rounded-es-md border border-white/[0.06] bg-white/[0.05] px-4 py-3 text-[12.5px] text-white/55">

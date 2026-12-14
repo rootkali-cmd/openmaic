@@ -763,7 +763,7 @@ function HomePage() {
     <div
       data-testid="home-page"
       data-mobile={mobile}
-      className="home-page min-h-full w-full bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 flex flex-col items-center p-4 pt-24 md:p-8 md:pt-24 overflow-x-hidden"
+      className="home-page min-h-full w-full bg-background flex flex-col items-center p-4 pt-24 md:p-8 md:pt-24 overflow-x-hidden"
     >
       <input
         ref={fileInputRef}
@@ -800,7 +800,7 @@ function HomePage() {
       {!mobile ? (
         <div
           ref={toolbarRef}
-          className="home-top-tools fixed top-[64px] right-4 z-50 flex items-center gap-1 bg-white/60 dark:bg-gray-800/60 backdrop-blur-md px-2 py-1.5 rounded-full border border-gray-100/50 dark:border-gray-700/50 shadow-sm"
+          className="home-top-tools fixed top-[64px] right-4 z-50 flex items-center gap-1 bg-[#121212] px-2 py-1.5 rounded-full border border-white/10 shadow-none"
         >
           {/* Language Selector */}
           <LanguageSwitcher onOpen={() => setThemeOpen(false)} />
@@ -891,18 +891,6 @@ function HomePage() {
         initialSection={settingsSection}
       />
 
-      {/* ═══ Background Decor ═══ */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div
-          className="pointer-events-none absolute top-0 left-1/4 h-72 w-[min(24rem,70vw)] bg-blue-500/10 rounded-full blur-3xl animate-pulse"
-          style={{ animationDuration: '4s' }}
-        />
-        <div
-          className="pointer-events-none absolute bottom-0 right-1/4 h-72 w-[min(24rem,70vw)] bg-purple-500/10 rounded-full blur-3xl animate-pulse"
-          style={{ animationDuration: '6s' }}
-        />
-      </div>
-
       {/* ═══ Hero section: title + input (centered, wider) ═══ */}
       <div
         className={cn(
@@ -977,7 +965,7 @@ function HomePage() {
         >
           <div
             data-pro-morph="composer"
-            className="home-composer w-full rounded-2xl border border-border/60 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-xl shadow-black/[0.03] dark:shadow-black/20 transition-shadow focus-within:shadow-2xl focus-within:shadow-violet-500/[0.06]"
+            className="home-composer w-full rounded-2xl border border-white/10 bg-[#121212] transition-colors focus-within:border-[#9178e6]/50"
           >
             {/* ── Greeting + Profile + Agents ── */}
             {!mobile && (
