@@ -88,7 +88,7 @@ export function DarsakCompanion() {
           role="status"
           aria-live="polite"
         >
-          <div className="pointer-events-auto relative max-w-[228px] rounded-2xl rounded-ee-md border border-[#9178E6]/30 bg-[#12141f]/95 px-3.5 py-3 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur">
+          <div className="pointer-events-auto relative max-w-[228px] rounded-2xl rounded-ee-md border border-white/10 bg-[#121212]/95 px-3.5 py-3 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur">
             <button
               type="button"
               onClick={dismiss}
@@ -97,9 +97,9 @@ export function DarsakCompanion() {
             >
               <X className="size-3" aria-hidden />
             </button>
-            <p className="text-[11.5px] font-medium leading-6 text-white/85">{message}</p>
+            <p className="text-[12px] font-medium leading-6 text-white/85">{message}</p>
           </div>
-          <DarsakMascot className="size-14 shrink-0 drop-shadow-[0_12px_26px_rgba(145,120,230,0.35)]" />
+          <DarsakMascot className="size-14 shrink-0 drop-shadow-[0_12px_26px_rgba(0,0,0,0.45)]" />
         </motion.div>
       ) : null}
     </AnimatePresence>

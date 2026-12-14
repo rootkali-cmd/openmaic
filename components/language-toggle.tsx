@@ -34,9 +34,9 @@ export function LanguageToggle({ className = '' }: { className?: string }) {
             type="button"
             onClick={() => setLocale(option.code)}
             aria-pressed={active}
-            className={`rounded-full px-2 py-1 text-[10.5px] font-semibold transition sm:px-2.5 sm:text-[11px] ${
+            className={`rounded-full px-2 py-1 text-[12px] font-semibold transition sm:px-2.5 ${
               active
-                ? 'bg-[#7a5ad6] text-white'
+                ? 'bg-white text-black'
                 : 'text-white/50 hover:bg-white/[0.06] hover:text-white'
             }`}
           >

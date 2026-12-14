@@ -321,15 +321,15 @@ export function StudyTimer() {
         <div
           role="dialog"
           aria-label={t('shell.focus.title')}
-          className="absolute bottom-[calc(100%+12px)] end-0 z-50 w-[min(320px,calc(100vw-24px))] rounded-2xl border border-white/10 bg-[#12141f] p-4 text-start shadow-[0_30px_80px_-30px_rgba(0,0,0,0.95)]"
+          className="absolute bottom-[calc(100%+12px)] end-0 z-50 w-[min(320px,calc(100vw-24px))] rounded-2xl border border-white/10 bg-[#121212] p-4 text-start shadow-[0_30px_80px_-30px_rgba(0,0,0,0.95)]"
         >
           <div className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-xl bg-[#9178E6]/15 text-[#B9A8FF]">
+            <span className="grid size-8 place-items-center rounded-xl bg-white/[0.08] text-white/80">
               <Timer className="size-4" aria-hidden />
             </span>
             <div className="min-w-0">
               <p className="text-[12.5px] font-bold text-white">{t('shell.focus.title')}</p>
-              <p className="text-[10px] text-white/60">{t('shell.focus.sub')}</p>
+              <p className="text-[12px] text-white/60">{t('shell.focus.sub')}</p>
             </div>
           </div>
 
@@ -337,7 +337,7 @@ export function StudyTimer() {
             <p className="text-[34px] font-black tabular-nums leading-none text-white" dir="ltr">
               {formatClock(remaining)}
             </p>
-            <p className="mt-1 text-[10px] text-white/60">
+            <p className="mt-1 text-[12px] text-white/60">
               {finished
                 ? t('shell.focus.done')
                 : state.running
@@ -347,7 +347,7 @@ export function StudyTimer() {
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
               <div
                 className={`h-full rounded-full transition-[width] duration-500 ${
-                  state.running ? 'bg-[#00C386]' : 'bg-[#9178E6]'
+                  state.running ? 'bg-[#00C386]' : 'bg-white/80'
                 }`}
                 style={{ width: `${Math.min(100, Math.max(0, progress * 100))}%` }}
               />
@@ -364,9 +364,9 @@ export function StudyTimer() {
                     type="button"
                     disabled={state.running}
                     onClick={() => chooseMinutes(preset)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums transition disabled:opacity-40 ${
+                    className={`rounded-full px-2.5 py-1 text-[12px] font-semibold tabular-nums transition disabled:opacity-40 ${
                       selected
-                        ? 'bg-[#7a5ad6] text-white'
+                        ? 'bg-white text-black'
                         : 'bg-white/[0.05] text-white/55 hover:bg-white/[0.09] hover:text-white'
                     }`}
                   >
@@ -386,7 +386,7 @@ export function StudyTimer() {
               >
                 −
               </button>
-              <span className="min-w-[86px] text-center text-[11px] font-semibold text-white/60">
+              <span className="min-w-[86px] text-center text-[12px] font-semibold text-white/60">
                 {minutes} {t('shell.focus.minutes')}
               </span>
               <button
@@ -399,7 +399,7 @@ export function StudyTimer() {
                 +
               </button>
             </div>
-            <p className="mt-2 text-center text-[9.5px] text-white/60">
+            <p className="mt-2 text-center text-[12px] text-white/60">
               {t('shell.focus.minHint')}
             </p>
           </div>
@@ -418,7 +418,7 @@ export function StudyTimer() {
               <button
                 type="button"
                 onClick={start}
-                className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#7a5ad6] text-[12px] font-bold text-white transition hover:bg-[#7C63D8]"
+                className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-white text-[12px] font-bold text-black transition hover:bg-white/85"
               >
                 <Play className="size-3.5" aria-hidden />
                 {started ? t('shell.focus.resume') : t('shell.focus.start')}
@@ -460,7 +460,7 @@ export function StudyTimer() {
         title={t('shell.focus.title') + ' — اسحبها لأي مكان'}
         style={{ touchAction: 'none' }}
         className={`group relative grid size-14 cursor-grab place-items-center rounded-full border text-white shadow-[0_18px_44px_-16px_rgba(0,0,0,0.85)] backdrop-blur transition hover:scale-[1.04] active:cursor-grabbing active:scale-95 ${
-          state.running ? 'border-[#00C386]/40 bg-[#0E1A17]/90' : 'border-white/10 bg-[#12141f]/90'
+          state.running ? 'border-[#00C386]/40 bg-[#0E1A17]/90' : 'border-white/10 bg-[#121212]/90'
         }`}
       >
         {/* Elapsed progress ring — conic so it needs no SVG maths. */}
@@ -469,7 +469,7 @@ export function StudyTimer() {
           className="absolute inset-0 rounded-full"
           style={{
             background: `conic-gradient(${
-              state.running ? '#00C386' : '#9178E6'
+              state.running ? '#00C386' : '#e5e5e5'
             } ${dialProgress * 360}deg, rgba(255,255,255,0.07) 0)`,
             opacity: showTime ? 1 : 0,
             transition: 'opacity 200ms',
@@ -478,7 +478,7 @@ export function StudyTimer() {
         <span
           aria-hidden
           className={`absolute inset-[3px] rounded-full ${
-            state.running ? 'bg-[#0C1512]' : 'bg-[#12141f]'
+            state.running ? 'bg-[#0C1512]' : 'bg-[#121212]'
           }`}
         />
         <span className="relative flex flex-col items-center leading-none">
@@ -493,7 +493,7 @@ export function StudyTimer() {
             </span>
           ) : (
             <Timer
-              className="size-5 text-[#B9A8FF] transition group-hover:text-white darsak-timer-wiggle"
+              className="size-5 text-white/70 transition group-hover:text-white darsak-timer-wiggle"
               aria-hidden
             />
           )}

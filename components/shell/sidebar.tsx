@@ -100,7 +100,7 @@ export function ShellSidebar() {
           aria-label={toggleLabel}
           aria-expanded={!collapsed}
           title={toggleLabel}
-          className="grid size-6 shrink-0 place-items-center rounded-md border border-white/10 bg-white/[0.04] text-white/65 transition hover:border-[#9178E6]/45 hover:bg-white/[0.08] hover:text-white"
+          className="grid size-6 shrink-0 place-items-center rounded-md border border-white/10 bg-white/[0.04] text-white/65 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
         >
           {collapsed ? (
             <ChevronRight className="size-3.5 rtl:rotate-180" aria-hidden />
@@ -131,7 +131,7 @@ export function ShellSidebar() {
                 <Icon className="size-4.5 shrink-0" aria-hidden />
                 {collapsed ? null : <span className="flex-1 truncate">{label}</span>}
                 {collapsed ? null : (
-                  <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[9px] font-semibold text-white/60">
+                  <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[11px] font-semibold text-white/60">
                     {t('shell.soon')}
                   </span>
                 )}
@@ -148,16 +148,16 @@ export function ShellSidebar() {
           }`;
           const content = (
             <>
-              <Icon className={`size-4.5 shrink-0 ${active ? 'text-[#9178E6]' : ''}`} aria-hidden />
+              <Icon className={`size-4.5 shrink-0 ${active ? 'text-white' : ''}`} aria-hidden />
               {collapsed ? (
                 active ? (
-                  <span className="absolute end-0 size-1.5 rounded-full bg-[#9178E6]" aria-hidden />
+                  <span className="absolute end-0 size-1.5 rounded-full bg-white" aria-hidden />
                 ) : null
               ) : (
                 <>
                   <span className="flex-1 truncate">{label}</span>
                   {active ? (
-                    <span className="size-1.5 rounded-full bg-[#9178E6]" aria-hidden />
+                    <span className="size-1.5 rounded-full bg-white" aria-hidden />
                   ) : null}
                 </>
               )}
@@ -198,26 +198,26 @@ export function ShellSidebar() {
       <div className={`mt-auto pb-4 ${collapsed ? 'px-2' : 'px-4'}`}>
         <a
           href={DARSAK_PRICING_URL}
-          className={`group block rounded-2xl border border-[#9178E6]/25 bg-[#9178E6]/10 transition hover:border-[#9178E6]/50 hover:bg-[#9178E6]/15 focus-visible:border-[#9178E6]/60 focus-visible:outline-none ${
+          className={`group block rounded-2xl border border-white/10 bg-white/[0.04] transition hover:border-white/20 hover:bg-white/[0.07] focus-visible:border-white/30 focus-visible:outline-none ${
             collapsed ? 'flex justify-center py-3' : 'px-3.5 py-3'
           }`}
           aria-label={`${t('shell.pro.title')} — ${t('shell.pro.cta')}`}
           title={collapsed ? `${t('shell.pro.title')} — ${t('shell.pro.cta')}` : undefined}
         >
           {collapsed ? (
-            <span className="rounded-md bg-[#9178E6] px-1.5 py-0.5 text-[8px] font-black text-[#090c18]">
+            <span className="rounded-md bg-white px-1.5 py-0.5 text-[11px] font-black text-black">
               PRO
             </span>
           ) : (
             <>
               <div className="flex items-center gap-1.5">
-                <span className="rounded-md bg-[#9178E6] px-1.5 py-0.5 text-[8px] font-black text-[#090c18]">
+                <span className="rounded-md bg-white px-1.5 py-0.5 text-[11px] font-black text-black">
                   PRO
                 </span>
                 <span className="text-[11.5px] font-semibold text-white/85">
                   {t('shell.pro.title')}
                 </span>
-                <span className="ms-auto text-[10px] text-[#B9A8FF]/70 transition group-hover:text-[#CFC9FF]">
+                <span className="ms-auto text-[10px] text-white/50 transition group-hover:text-white/80">
                   {t('shell.pro.cta')}
                 </span>
               </div>
@@ -233,7 +233,7 @@ export function ShellSidebar() {
             }`}
           >
             <span
-              className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#7a5ad6] to-[#5B3FC7] text-[11px] font-black text-white"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-[11px] font-black text-black"
               title={
                 collapsed
                   ? `${displayName}${profile.email ? ` — ${profile.email}` : ''}`
