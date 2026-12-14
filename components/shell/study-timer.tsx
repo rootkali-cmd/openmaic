@@ -500,7 +500,7 @@ export function StudyTimer() {
         </span>
         {state.running ? (
           <span
-            className="absolute -top-0.5 -end-0.5 size-2.5 animate-pulse rounded-full bg-[#00C386] ring-2 ring-[#090c18]"
+            className="absolute -top-0.5 -end-0.5 size-2.5 animate-pulse rounded-full bg-[#00C386] ring-2 ring-black"
             aria-hidden
           />
         ) : null}

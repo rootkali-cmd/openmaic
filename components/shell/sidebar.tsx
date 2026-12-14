@@ -67,7 +67,7 @@ export function ShellSidebar() {
   return (
     <aside
       data-collapsed={collapsed ? 'true' : 'false'}
-      className={`fixed top-0 start-0 z-40 hidden h-screen flex-col bg-[#090c18] transition-[width] duration-200 md:flex ${
+      className={`fixed top-0 start-0 z-40 hidden h-screen flex-col bg-black transition-[width] duration-200 md:flex ${
         collapsed ? 'w-[76px]' : 'w-[236px]'
       }`}
     >

@@ -43,7 +43,7 @@ export function AppShell({
 
   return (
     <div
-      className="darsak-shell relative h-dvh w-full overflow-hidden bg-[#090c18]"
+      className="darsak-shell relative h-dvh w-full overflow-hidden bg-black"
       style={{ ['--darsak-rail' as string]: collapsed ? '76px' : '236px' }}
     >
       <ShellSidebar />
