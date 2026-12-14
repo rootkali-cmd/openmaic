@@ -198,13 +198,13 @@
 
 .wb-pen-label {
   border-radius: 999px;
-  background: #722ed1;
+  background: #171717;
   padding: 1px 7px 2px;
   font-size: 9px;
   font-weight: 700;
   line-height: 1.3;
   color: #fff;
-  box-shadow: 0 4px 10px -4px rgba(114, 46, 209, 0.8);
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.35);
 }
 
 @keyframes wb-pen-flash {

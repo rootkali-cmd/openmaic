@@ -125,7 +125,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
     <div className="wb-input-bar pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center px-4">
       <div className="pointer-events-auto w-full max-w-[720px]">
         <div
-          className={`rounded-[26px] border bg-[#12141F]/97 p-2 shadow-[0_26px_60px_-28px_rgba(0,0,0,0.95)] transition ${
+          className={`rounded-[26px] border bg-[#121212] p-2 transition ${
             isListening ? 'border-[#FB7E5B]/70 ring-4 ring-[#FB7E5B]/15' : 'border-white/10'
           }`}
         >
@@ -139,14 +139,14 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
                 />
               ) : (
                 <span className="grid size-10 place-items-center rounded-lg bg-white/[0.06]">
-                  <span className="size-3.5 animate-spin rounded-full border-2 border-white/20 border-t-[#9178E6]" />
+                  <span className="size-3.5 animate-spin rounded-full border-2 border-white/20 border-t-white" />
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] font-semibold text-white/70">
+                <p className="truncate text-[12px] font-semibold text-white/70">
                   {reading ? 'بنجهز الصورة…' : image?.name}
                 </p>
-                <p className="text-[9.5px] text-white/60">
+                <p className="text-[12px] text-white/60">
                   {reading ? 'هنضغطها قبل الإرسال' : 'المدرس هيقرا الصورة ويشرحها'}
                 </p>
               </div>
@@ -176,7 +176,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
               onClick={() => fileRef.current?.click()}
               disabled={reading}
               className={`grid size-11 shrink-0 place-items-center rounded-full transition hover:bg-white/[0.06] disabled:opacity-40 ${
-                image ? 'text-[#B9A8FF]' : 'text-white/60'
+                image ? 'text-white' : 'text-white/60'
               }`}
             >
               <ImagePlus className="size-5" aria-hidden />
@@ -206,7 +206,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
               className={`grid size-11 shrink-0 place-items-center rounded-full transition ${
                 muted
                   ? 'text-white/60 hover:bg-white/[0.06]'
-                  : 'bg-[#9178E6]/15 text-[#B9A8FF] hover:bg-[#9178E6]/25'
+                  : 'bg-white/[0.08] text-white hover:bg-white/[0.12]'
               }`}
             >
               {muted ? <VolumeX className="size-5" /> : <Volume2 className="size-5" />}
@@ -233,7 +233,7 @@ export function InputBar({ onAsk, busy }: InputBarProps) {
               onClick={submit}
               disabled={(!value.trim() && !image) || busy || reading}
               aria-label={t('wb.send')}
-              className="grid size-11 shrink-0 place-items-center rounded-full bg-[#7a5ad6] text-white transition hover:bg-[#7C63D8] disabled:bg-white/[0.08] disabled:text-white/50"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-black transition hover:bg-white/85 disabled:bg-white/[0.08] disabled:text-white/50"
             >
               <Send className="size-5 -scale-x-100" aria-hidden />
             </button>

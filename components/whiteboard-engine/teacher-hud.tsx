@@ -14,8 +14,8 @@ import { usePlayerStore } from '@/lib/whiteboard-engine/player';
 /** Original Darsak teacher mark — a mortarboard over a speaking waveform. */
 function TeacherAvatar({ speaking }: { speaking: boolean }) {
   return (
-    <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-[#9178E6] via-[#722ED1] to-[#5B3FC7] shadow-[0_10px_26px_-12px_rgba(114,46,209,0.9)] ring-2 ring-white/15">
-      <svg viewBox="0 0 48 48" className="size-11 text-white" aria-hidden>
+    <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-white shadow-none ring-2 ring-black/[0.08]">
+      <svg viewBox="0 0 48 48" className="size-11 text-black" aria-hidden>
         {/* mortarboard */}
         <path d="M24 11 8 18l16 7 16-7-16-7Z" fill="currentColor" opacity="0.95" />
         <path
@@ -38,7 +38,7 @@ function TeacherAvatar({ speaking }: { speaking: boolean }) {
         </g>
       </svg>
       <span
-        className={`absolute top-1 right-1 size-2 rounded-full ring-2 ring-[#5B3FC7] ${
+        className={`absolute top-1 right-1 size-2 rounded-full ring-2 ring-[#121212] ${
           speaking ? 'wb-live-dot bg-[#FB7E5B]' : 'bg-white/40'
         }`}
         aria-hidden
@@ -92,7 +92,7 @@ export function TeacherHud() {
   const canControl = status === 'playing' || status === 'paused';
 
   return (
-    <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 rounded-full border border-white/10 bg-[#12141F]/95 p-1.5 shadow-[0_18px_44px_-24px_rgba(0,0,0,0.9)]">
+    <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 rounded-full border border-white/10 bg-[#121212] p-1.5 shadow-none">
       <HudButton
         label={muted ? t('wb.unmute') : t('wb.mute')}
         active={!muted}
@@ -114,7 +114,7 @@ export function TeacherHud() {
         active={follow}
         onClick={() => setFollow(!follow)}
       >
-        <Crosshair className={`size-5 ${follow ? 'text-[#9178E6]' : ''}`} />
+        <Crosshair className={`size-5 ${follow ? 'text-white' : ''}`} />
       </HudButton>
 
       <TeacherAvatar speaking={speaking && !muted} />

@@ -356,21 +356,21 @@ export function BoardView() {
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6">
           <div
             dir="rtl"
-            className="flex flex-col items-center gap-4 rounded-[28px] border border-[#3D315E]/10 bg-white/92 px-9 py-7 text-center shadow-[0_24px_60px_-30px_rgba(61,49,94,0.55)] backdrop-blur-sm"
+            className="flex flex-col items-center gap-4 rounded-[28px] border border-black/10 bg-white px-9 py-7 text-center shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)]"
             role="status"
             aria-live="polite"
           >
             <span className="relative grid size-12 place-items-center">
-              <span className="wb-wait-ring absolute inset-0 rounded-full border-2 border-[#5B3FC7]/15" />
-              <LoaderCircle className="size-9 animate-spin text-[#5B3FC7]/80 [animation-duration:1.6s]" />
+              <span className="wb-wait-ring absolute inset-0 rounded-full border-2 border-black/10" />
+              <LoaderCircle className="size-9 animate-spin text-black/70 [animation-duration:1.6s]" />
             </span>
             <p className="text-[15px] font-semibold text-[#3D315E]">{t('wb.status.loading')}</p>
             <p className="flex items-center gap-1.5 text-[12px] text-[#3D315E]/55">
               <span>{waitedSeconds >= 18 ? t('wb.loadingSlow') : t('wb.loadingHint')}</span>
               <span className="flex gap-1" aria-hidden>
-                <span className="wb-wait-dot size-1 rounded-full bg-[#5B3FC7]/60" />
-                <span className="wb-wait-dot size-1 rounded-full bg-[#5B3FC7]/60" />
-                <span className="wb-wait-dot size-1 rounded-full bg-[#5B3FC7]/60" />
+                <span className="wb-wait-dot size-1 rounded-full bg-black/40" />
+                <span className="wb-wait-dot size-1 rounded-full bg-black/40" />
+                <span className="wb-wait-dot size-1 rounded-full bg-black/40" />
               </span>
             </p>
           </div>
@@ -382,7 +382,7 @@ export function BoardView() {
           <section
             data-testid="wb-empty-card"
             aria-label={t('wb.empty.title')}
-            className="pointer-events-auto h-fit w-full max-w-[34rem] rounded-[28px] border border-[#3D315E]/10 bg-white/90 p-5 text-center shadow-[0_24px_60px_-30px_rgba(61,49,94,0.55)] backdrop-blur-sm sm:p-7"
+            className="pointer-events-auto h-fit w-full max-w-[34rem] rounded-[28px] border border-black/10 bg-white p-5 text-center shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)] sm:p-7"
           >
             <p
               className="wb-hand mx-auto max-w-xl text-[clamp(1.45rem,3vw,2.15rem)] italic leading-relaxed text-[#3D315E]/90"
@@ -401,7 +401,7 @@ export function BoardView() {
                   onClick={() =>
                     window.dispatchEvent(new CustomEvent('wb-example', { detail: t(key) }))
                   }
-                  className="flex min-h-11 w-full items-center justify-start rounded-2xl border border-[#5B3FC7]/20 bg-white/85 px-4 py-2.5 text-start text-[13px] font-medium leading-6 text-[#3D315E]/85 transition hover:border-[#5B3FC7]/45 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FC7]/60 active:scale-[0.99] [@media(max-height:500px)]:w-auto [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:justify-center [@media(max-height:500px)]:text-center"
+                  className="flex min-h-11 w-full items-center justify-start rounded-2xl border border-black/15 bg-white px-4 py-2.5 text-start text-[13px] font-medium leading-6 text-[#3D315E]/85 transition hover:border-black/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 active:scale-[0.99] [@media(max-height:500px)]:w-auto [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:justify-center [@media(max-height:500px)]:text-center"
                 >
                   {t(key)}
                 </button>
@@ -411,8 +411,8 @@ export function BoardView() {
         </div>
       ) : null}
 
-      {/* board controls — quiet, frosted, out of the content's way */}
-      <div className="absolute left-4 top-4 z-20 flex items-center gap-0.5 rounded-full border border-[#3D315E]/10 bg-white/90 p-1 shadow-[0_12px_30px_-18px_rgba(61,49,94,0.6)] sm:bottom-4 sm:top-auto">
+      {/* board controls — quiet, flat, out of the content's way */}
+      <div className="absolute left-4 top-4 z-20 flex items-center gap-0.5 rounded-full border border-black/10 bg-white p-1 shadow-[0_12px_30px_-18px_rgba(0,0,0,0.35)] sm:bottom-4 sm:top-auto">
         <BoardButton
           label={t('wb.undo')}
           disabled={!canUndo}
@@ -459,7 +459,7 @@ function BoardButton({
       className={`grid size-10 place-items-center rounded-full transition disabled:opacity-25 ${
         danger
           ? 'text-[#B23A18] hover:bg-[#FB7E5B]/15'
-          : 'text-[#4A3F6B] hover:bg-[#5B3FC7]/10 hover:text-[#5B3FC7]'
+          : 'text-[#4A3F6B] hover:bg-black/[0.06] hover:text-black'
       }`}
     >
       {children}
