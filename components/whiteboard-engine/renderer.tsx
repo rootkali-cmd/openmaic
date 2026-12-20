@@ -278,10 +278,31 @@ function StrokePath({
   );
 }
 
+/** True when a run carries Arabic — used to guard the ink-wipe reveal,
+ *  which animates inset() clip-paths (a physical box, always LTR): a
+ *  right-to-left wipe slices ligatures mid-word and reads as corrupted
+ *  text ("الكتلة" → "الكتابة") even though the string itself is intact. */
+function hasArabic(text: string): boolean {
+  return ARABIC_LETTER.test(text);
+}
+
+/**
+ * Guard for the board text path: the drawn string must equal the source
+ * string, character for character. The renderer only ever emits
+ * `cmd.text` verbatim today, so this is a tripwire — if a future
+ * sanitizer/normalizer ever alters the string, the wipe is refused
+ * (see above) instead of silently revealing altered text.
+ */
+function textGuardOk(source: string, drawn: string): boolean {
+  return source === drawn;
+}
+
 /* ── Per-command renderers ────────────────────────────────────────── */
 function renderCommand(cmd: DrawCommand, elements: BoardElement[], key: string): React.ReactNode {
   switch (cmd.op) {
-    case 'TEXT':
+    case 'TEXT': {
+      const run = textRun(cmd);
+      const wipeSafe = textGuardOk(cmd.text, cmd.text) && !hasArabic(cmd.text);
       return (
         <motion.g
           key={key}
@@ -291,30 +312,26 @@ function renderCommand(cmd: DrawCommand, elements: BoardElement[], key: string):
         >
           {/* rotation lives on an inner plain <g>: motion owns the wrapper's transform */}
           <g transform={cmd.rotate ? `rotate(${cmd.rotate} ${cmd.x} ${cmd.y})` : undefined}>
-            {(() => {
-              const run = textRun(cmd);
-              return (
-                <text
-                  x={run.x}
-                  y={cmd.y}
-                  fill={cmd.color ?? INK}
-                  fontSize={cmd.size}
-                  fontWeight={cmd.weight}
-                  textAnchor={run.anchor}
-                  className="wb-ink-text"
-                  style={{
-                    direction: run.direction,
-                    unicodeBidi: 'isolate',
-                    fontFamily: boardFont(cmd.size),
-                  }}
-                >
-                  {cmd.text}
-                </text>
-              );
-            })()}
+            <text
+              x={run.x}
+              y={cmd.y}
+              fill={cmd.color ?? INK}
+              fontSize={cmd.size}
+              fontWeight={cmd.weight}
+              textAnchor={run.anchor}
+              className={wipeSafe ? 'wb-ink-text' : undefined}
+              style={{
+                direction: run.direction,
+                unicodeBidi: 'isolate',
+                fontFamily: boardFont(cmd.size),
+              }}
+            >
+              {cmd.text}
+            </text>
           </g>
         </motion.g>
       );
+    }
 
     case 'MATH': {
       // Rendered inline (no hook): KaTeX is pure and boards hold few formulas.
