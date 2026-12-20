@@ -23,9 +23,6 @@ import {
   Trash2,
   Search,
   Settings,
-  Sun,
-  Moon,
-  Monitor,
   ChevronUp,
   Upload,
   Sparkles,
@@ -47,8 +44,6 @@ import { useMobileLayout } from '@/lib/adaptive/adaptive-provider';
 import { installPageScrollBoundary } from '@/lib/adaptive/page-scroll-boundary';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useI18n } from '@/lib/hooks/use-i18n';
-import { DarsakMascot } from '@/components/mascot/darsak-mascot';
-import { LanguageSwitcher } from '@/components/language-switcher';
 import { createLogger } from '@/lib/logger';
 import { Button } from '@/components/ui/button';
 import { InputGroup, InputGroupInput, InputGroupButton } from '@/components/ui/input-group';
@@ -57,7 +52,6 @@ import { cn } from '@/lib/utils';
 import { SettingsDialog } from '@/components/settings';
 import { GenerationToolbar } from '@/components/generation/generation-toolbar';
 import { AgentBar } from '@/components/agent/agent-bar';
-import { useTheme } from '@/lib/hooks/use-theme';
 import { useRestorePresetAgentChoice } from '@/lib/hooks/use-restore-preset-agent-choice';
 import {
   courseGenerationUsable,
@@ -128,12 +122,7 @@ import {
 } from '@/lib/config/feature-flags';
 import { useImportPptx } from '@/lib/import/use-import-pptx';
 import { InteractiveModeButton } from '@/components/generation/interactive-mode-button';
-import { ProBadge } from '@/components/workbench/ProBadge';
-import { arrivedByProSwap, startProSwap } from '@/lib/workbench/pro-swap';
-import {
-  readLastWorkspaceSessionId,
-  workspaceResumeHref,
-} from '@/lib/workbench/workspace-session-memory';
+import { arrivedByProSwap } from '@/lib/workbench/pro-swap';
 
 const log = createLogger('Home');
 
@@ -164,7 +153,6 @@ const initialFormState: FormState = {
 
 function HomePage() {
   const { t } = useI18n();
-  const { theme, setTheme } = useTheme();
   const router = useRouter();
   const mobile = useMobileLayout();
   useRestorePresetAgentChoice();
@@ -242,10 +230,6 @@ function HomePage() {
     };
   }, [workbenchBuildEnabled]);
   const workbenchEntryEnabled = workbenchBuildEnabled && workbenchRuntimeEnabled;
-  const enterWorkbench = () => {
-    const href = workspaceResumeHref(readLastWorkspaceSessionId());
-    startProSwap(href, (next) => router.push(next));
-  };
   useEffect(() => {
     if (workbenchEntryEnabled) router.prefetch('/workspace');
   }, [router, workbenchEntryEnabled]);
@@ -287,7 +271,6 @@ function HomePage() {
     }
   }, []);
 
-  const [themeOpen, setThemeOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // True while the Generate click starts the run. Doubles as the guard flag
   // that freezes the course material set for the duration of the start and as
@@ -320,20 +303,7 @@ function HomePage() {
   const [createAndMoveTarget, setCreateAndMoveTarget] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
-  const toolbarRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-
-  // Close dropdowns when clicking outside
-  useEffect(() => {
-    if (!themeOpen) return;
-    const handleClickOutside = (e: MouseEvent) => {
-      if (toolbarRef.current && !toolbarRef.current.contains(e.target as Node)) {
-        setThemeOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [themeOpen]);
 
   const loadClassrooms = async () => {
     try {
@@ -793,95 +763,6 @@ function HomePage() {
           <History size={20} aria-hidden />
         </button>
       )}
-      {/* Shared language, theme and desktop settings controls. On a phone the
-          shell top bar already carries language + navigation, and this fixed
-          cluster sat on top of the companion toast — so it stays desktop-only.
-          Settings are still reachable from the composer's toolbar. */}
-      {!mobile ? (
-        <div
-          ref={toolbarRef}
-          className="home-top-tools fixed top-[64px] right-4 z-50 flex items-center gap-1 bg-[#121212] px-2 py-1.5 rounded-full border border-white/10 shadow-none"
-        >
-          {/* Language Selector */}
-          <LanguageSwitcher onOpen={() => setThemeOpen(false)} />
-
-          <div className="w-[1px] h-4 bg-gray-200 dark:bg-gray-700" />
-
-          {/* Theme Selector */}
-          <div className="relative">
-            <button
-              aria-label={t('settings.theme')}
-              onClick={() => {
-                setThemeOpen(!themeOpen);
-              }}
-              className="p-2 rounded-full text-gray-400 dark:text-gray-500 hover:bg-white dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-gray-200 hover:shadow-sm transition-all"
-            >
-              {theme === 'light' && <Sun className="w-4 h-4" />}
-              {theme === 'dark' && <Moon className="w-4 h-4" />}
-              {theme === 'system' && <Monitor className="w-4 h-4" />}
-            </button>
-            {themeOpen && (
-              <div className="absolute top-full mt-2 right-0 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden z-50 min-w-[140px]">
-                <button
-                  onClick={() => {
-                    setTheme('light');
-                    setThemeOpen(false);
-                  }}
-                  className={cn(
-                    'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
-                    theme === 'light' &&
-                      'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400',
-                  )}
-                >
-                  <Sun className="w-4 h-4" />
-                  {t('settings.themeOptions.light')}
-                </button>
-                <button
-                  onClick={() => {
-                    setTheme('dark');
-                    setThemeOpen(false);
-                  }}
-                  className={cn(
-                    'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
-                    theme === 'dark' &&
-                      'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400',
-                  )}
-                >
-                  <Moon className="w-4 h-4" />
-                  {t('settings.themeOptions.dark')}
-                </button>
-                <button
-                  onClick={() => {
-                    setTheme('system');
-                    setThemeOpen(false);
-                  }}
-                  className={cn(
-                    'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
-                    theme === 'system' &&
-                      'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400',
-                  )}
-                >
-                  <Monitor className="w-4 h-4" />
-                  {t('settings.themeOptions.system')}
-                </button>
-              </div>
-            )}
-          </div>
-
-          <div className="w-[1px] h-4 bg-gray-200 dark:bg-gray-700" />
-
-          {/* Settings Button */}
-          <div className="home-desktop-settings relative">
-            <button
-              aria-label={t('settings.title')}
-              onClick={() => setSettingsOpen(true)}
-              className="p-2 rounded-full text-gray-400 dark:text-gray-500 hover:bg-white dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-gray-200 hover:shadow-sm transition-all group"
-            >
-              <Settings className="w-4 h-4 group-hover:rotate-90 transition-transform duration-500" />
-            </button>
-          </div>
-        </div>
-      ) : null}
       <SettingsDialog
         open={settingsOpen}
         onOpenChange={(open) => {
@@ -898,34 +779,8 @@ function HomePage() {
           heroEnter('fade-in slide-in-from-bottom-5 duration-600'),
         )}
       >
-        {/* ── Logo ── */}
-        <div className="home-brand relative" data-pro-morph="lockup">
-          <div
-            className={cn(
-              'mb-2 flex items-center gap-3',
-              heroEnter('fade-in zoom-in-90 duration-500 delay-100'),
-            )}
-            aria-label="Darsak AI"
-          >
-            {/* The Darsak mascot stands in for the old star mark. */}
-            <DarsakMascot className="size-12 shrink-0 md:size-16" />
-            <span className="text-[2rem] font-black tracking-tight text-foreground md:text-[2.75rem]">
-              Darsak <span className="text-[#9178E6]">AI</span>
-            </span>
-            {/* Language is in the shell top bar; don't duplicate it beside the logo. */}
-          </div>
-          {workbenchEntryEnabled ? (
-            <div
-              className="absolute left-full top-0 ml-1.5 mt-[10px] md:ml-2 md:mt-[14px]"
-              data-pro-morph="badge"
-            >
-              <ProBadge
-                active={false}
-                onToggle={() => (mobile ? toast.info(t('home.desktopOnly')) : enterWorkbench())}
-              />
-            </div>
-          ) : null}
-        </div>
+        {/* Brand lives in the shell sidebar/topbar; the hero starts with the
+            title (item 11) instead of duplicating the logo lockup. */}
 
         {mobile && <h1 className="home-mobile-heading">{t('home.mobileTitle')}</h1>}
         {/* ── Slogan ── */}
@@ -967,15 +822,8 @@ function HomePage() {
             data-pro-morph="composer"
             className="home-composer w-full rounded-2xl border border-white/10 bg-[#121212] transition-colors focus-within:border-[#9178e6]/50"
           >
-            {/* ── Greeting + Profile + Agents ── */}
-            {!mobile && (
-              <div className="home-profile relative z-20 flex items-start justify-between">
-                <GreetingBar />
-                <div className="pr-3 pt-3.5 shrink-0">
-                  <AgentBar />
-                </div>
-              </div>
-            )}
+            {/* Profile/agent pickers live in the mobile options sheet only;
+                on desktop the composer stays a plain prompt box (item 11). */}
 
             {/* Textarea */}
             <textarea
