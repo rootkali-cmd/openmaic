@@ -40,18 +40,27 @@ function acceptedTags(header: string): string[] {
  * The one initial-locale decision server and client share: the locale cookie,
  * else `Accept-Language`, else `defaultLocale`. An unsupported cookie value
  * falls through rather than pinning the user to the default.
+ *
+ * Product decision (item 8): Darsak defaults to Arabic for Egyptian
+ * students. An `Accept-Language` that merely lists English first (the
+ * common phone default) must NOT land them in English — only an explicit
+ * choice (cookie) or an Arabic preference in the list selects Arabic,
+ * anything else falls through to the ar-SA default. English stays one
+ * tap away in the language switcher and then persists via the cookie.
  */
 export function resolveRequestLocale(input: {
   cookie?: string | null;
   acceptLanguage?: string | null;
 }): Locale {
-  return (
-    matchLocale(input.cookie) ??
-    acceptedTags(input.acceptLanguage ?? '')
-      .map((tag) => matchLocale(tag))
-      .find((locale) => locale !== undefined) ??
-    defaultLocale
-  );
+  const fromCookie = matchLocale(input.cookie);
+  if (fromCookie) return fromCookie;
+
+  const tags = acceptedTags(input.acceptLanguage ?? '');
+  for (const tag of tags) {
+    const locale = matchLocale(tag);
+    if (locale?.toLowerCase().startsWith('ar')) return locale;
+  }
+  return defaultLocale;
 }
 
 export function localeCookie(locale: Locale): string {
