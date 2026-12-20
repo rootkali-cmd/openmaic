@@ -123,7 +123,7 @@ export default function TutorPage() {
       icon: <GraduationCap className="size-4 text-white/70" aria-hidden />,
     },
     {
-      key: 'tutor.upload',
+      key: 'tutor.boardChip',
       icon: <ImagePlus className="size-4 text-white/70" aria-hidden />,
       href: '/whiteboard',
     },
