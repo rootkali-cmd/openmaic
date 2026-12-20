@@ -420,6 +420,8 @@ export function BoardView() {
             <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-[#3D315E]/65 [@media(max-height:500px)]:hidden">
               {t('wb.empty.hint')}
             </p>
+            {/* Examples are prompt suggestions, not a second input: tapping
+                one fills the composer below and focuses it (item 25). */}
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               {(['wb.example.1', 'wb.example.2', 'wb.example.3'] as const).map((key) => (
                 <button
