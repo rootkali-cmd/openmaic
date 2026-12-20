@@ -17,7 +17,7 @@
  * A pen cursor rides at the end of the newest stroke so the board reads as
  * the teacher writing by hand rather than elements popping into place.
  */
-import { Eraser, LoaderCircle, Pencil, Redo2, Undo2 } from 'lucide-react';
+import { Eraser, LoaderCircle, Maximize, Pencil, Redo2, Undo2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { WhiteboardRenderer } from '@/components/whiteboard-engine/renderer';
@@ -36,10 +36,25 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
-/** Cover the section: scale so the sheet never leaves an unused strip. */
-function coverView(cw: number, ch: number, worldH: number): View {
-  const scale = Math.max(cw / BOARD_WIDTH, ch / worldH);
+/** Height kept clear at the bottom for the floating question bar, so the
+ *  last line of a lesson never draws underneath it. */
+const COMPOSER_RESERVE_PX = 128;
+
+/** Cover the section: scale so the sheet never leaves an unused strip.
+ *  `usableH` is the container minus the composer reserve. */
+function coverView(cw: number, usableH: number, worldH: number): View {
+  const scale = Math.max(cw / BOARD_WIDTH, usableH / worldH);
   return { scale, tx: 0, ty: 0 };
+}
+
+/** Fit the whole world inside the usable area (contain, centered). */
+function fitView(cw: number, usableH: number, worldH: number): View {
+  const scale = Math.min(cw / BOARD_WIDTH, usableH / worldH);
+  return {
+    scale,
+    tx: (cw - BOARD_WIDTH * scale) / 2,
+    ty: (usableH - worldH * scale) / 2,
+  };
 }
 
 /**
@@ -107,11 +122,12 @@ export function BoardView() {
       const ch = container.clientHeight;
       if (cw === 0 || ch === 0) return;
       sizeRef.current = { w: cw, h: ch };
+      const usableH = Math.max(1, ch - COMPOSER_RESERVE_PX);
       setSmooth(false);
       setView((current) => {
         // Preserve the student's zoom/pan intent on resize, but re-cover
-        // if the sheet no longer fills the section.
-        const covered = coverView(cw, ch, worldRef.current);
+        // if the sheet no longer fills the usable area.
+        const covered = coverView(cw, usableH, worldRef.current);
         if (current.scale < covered.scale) return covered;
         return clampView(current, cw, ch, worldRef.current);
       });
@@ -149,7 +165,7 @@ export function BoardView() {
     const margin = Math.round(Math.min(72, cw * 0.07));
     const topSafe = margin;
     // Keep the newest line clear of the floating question bar.
-    const bottomSafe = ch - Math.round(Math.min(128, ch * 0.2));
+    const bottomSafe = ch - COMPOSER_RESERVE_PX;
     const left = current.tx + bbox.x * current.scale;
     const top = current.ty + bbox.y * current.scale;
     const right = left + bbox.w * current.scale;
@@ -188,6 +204,13 @@ export function BoardView() {
     setSmooth(true);
     setView(next);
   }, [status, follow]);
+
+  const fitToScreen = useCallback(() => {
+    const { w: cw, h: ch } = sizeRef.current;
+    if (!cw || !ch) return;
+    setSmooth(true);
+    setView(fitView(cw, Math.max(1, ch - COMPOSER_RESERVE_PX), worldRef.current));
+  }, []);
 
   const stopFollow = useCallback(() => {
     if (usePlayerStore.getState().follow) usePlayerStore.getState().setFollow(false);
@@ -350,6 +373,10 @@ export function BoardView() {
         ) : null}
       </div>
 
+      <p className="pointer-events-none absolute left-4 top-[4.25rem] z-10 whitespace-nowrap rounded-full bg-black/70 px-3 py-1 text-[12px] text-white/85 [@media(pointer:fine)]:hidden sm:left-auto sm:right-4 sm:top-auto sm:bottom-24">
+        {t('wb.panHint')}
+      </p>
+
       {/* Waiting on the lesson: name what is happening instead of leaving the
           student with a blank page and no sign that anything was sent. */}
       {empty && status === 'loading' ? (
@@ -431,6 +458,10 @@ export function BoardView() {
         <BoardButton label={t('wb.clearBoard')} onClick={() => useBoardStore.getState().clear()}>
           <Eraser className="size-[15px]" />
         </BoardButton>
+        <span className="mx-0.5 h-4 w-px bg-[#3D315E]/10" />
+        <BoardButton label={t('wb.fitToScreen')} onClick={fitToScreen}>
+          <Maximize className="size-[15px]" />
+        </BoardButton>
       </div>
     </div>
   );
@@ -456,7 +487,7 @@ function BoardButton({
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className={`grid size-10 place-items-center rounded-full transition disabled:opacity-25 ${
+      className={`grid size-9 place-items-center rounded-full transition disabled:opacity-25 ${
         danger
           ? 'text-[#B23A18] hover:bg-[#FB7E5B]/15'
           : 'text-[#4A3F6B] hover:bg-black/[0.06] hover:text-black'

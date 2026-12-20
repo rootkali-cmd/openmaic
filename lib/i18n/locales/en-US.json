@@ -3288,7 +3288,9 @@
     },
     "penLabel": "Darsak",
     "loadingHint": "Writing on the board in a moment",
-    "loadingSlow": "Still thinking — the lesson is on its way"
+    "loadingSlow": "Still thinking — the lesson is on its way",
+    "fitToScreen": "Fit to screen",
+    "panHint": "Drag the board with your finger to see the rest of the lesson"
   },
   "shell": {
       "auth": {
