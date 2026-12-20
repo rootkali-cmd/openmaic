@@ -209,7 +209,7 @@ export default function TutorPage() {
             <h2 className="text-[clamp(1.5rem,3vw,2.1rem)] font-black leading-snug text-white">
               {greeting}
             </h2>
-            <p className="mt-2.5 max-w-md text-[13.5px] leading-7 text-white/65">
+            <p className="mt-2.5 max-w-md text-base leading-[1.9] text-white/90">
               {t('tutor.subtitle')}
             </p>
 
@@ -228,7 +228,7 @@ export default function TutorPage() {
                     <span className="px-1 text-[12px] font-semibold text-white/60">
                       {t('tutor.you')}
                     </span>
-                    <div className="rounded-2xl rounded-ee-md bg-white px-4 py-2.5 text-[13.5px] leading-7 text-black">
+                    <div className="rounded-2xl rounded-ee-md bg-white px-4 py-2.5 text-base leading-[1.9] text-black">
                       {message.text}
                     </div>
                   </div>
@@ -237,7 +237,7 @@ export default function TutorPage() {
                     <span className="px-1 text-[12px] font-semibold text-white/50">
                       {t('tutor.teacher')}
                     </span>
-                    <div className="rounded-2xl rounded-es-md border border-white/[0.06] bg-white/[0.05] px-4 py-3 text-[13.5px] leading-7 text-white/85">
+                    <div className="rounded-2xl rounded-es-md border border-white/[0.06] bg-white/[0.05] px-4 py-3 text-base leading-[1.9] text-white/90">
                       {message.text}
                       {message.question && !message.text.includes(t('tutor.answerError')) ? (
                         <button
@@ -259,7 +259,7 @@ export default function TutorPage() {
                   <span className="px-1 text-[12px] font-semibold text-white/50">
                     {t('tutor.teacher')}
                   </span>
-                  <div className="flex items-center gap-1.5 rounded-2xl rounded-es-md border border-white/[0.06] bg-white/[0.05] px-4 py-3 text-[12.5px] text-white/55">
+                  <div className="flex items-center gap-1.5 rounded-2xl rounded-es-md border border-white/[0.06] bg-white/[0.05] px-4 py-3 text-base leading-[1.9] text-white/70">
                     <span className="flex items-center gap-1" aria-hidden>
                       <i className="size-1.5 animate-bounce rounded-full bg-white/40 [animation-delay:0ms]" />
                       <i className="size-1.5 animate-bounce rounded-full bg-white/40 [animation-delay:150ms]" />
