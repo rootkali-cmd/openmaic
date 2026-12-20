@@ -120,10 +120,10 @@ export default function SearchPage() {
             {value.trim() ? (
               <Link
                 href={askHref}
-                aria-label="اسأل دارس"
+                aria-label={t('sections.search.askDarsak')}
                 className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-2xl bg-[#7a5ad6] px-3.5 text-[12px] font-bold text-white transition hover:bg-[#7C63D8]"
               >
-                اسأل دارس
+                {t('sections.search.askDarsak')}
                 <ArrowLeft className="size-3.5" aria-hidden />
               </Link>
             ) : null}
@@ -152,11 +152,11 @@ export default function SearchPage() {
 
           <div className="mt-6 flex items-center justify-between gap-2">
             <p className="text-[11px] font-semibold text-white/60">
-              {query ? `نتايج «${value.trim()}»` : 'آخر نشاط ليك'}
+              {query ? t('sections.search.resultsFor', { query: value.trim() }) : t('sections.search.yourLatestActivity')}
             </p>
             {hydrated && visible.length > 0 ? (
               <span className="text-[10px] text-white/60">
-                {visible.length} نتيجة{lessonCount > 0 ? ` · ${lessonCount} درس` : ''}
+                {t('sections.search.resultsCount', { count: visible.length })}{lessonCount > 0 ? ` · ${t('sections.search.lessonsCount', { count: lessonCount })}` : ''}
               </span>
             ) : null}
           </div>
@@ -167,19 +167,19 @@ export default function SearchPage() {
                 <Search className="size-6" aria-hidden />
               </span>
               <h2 className="mt-4 text-[15px] font-bold text-white">
-                {query ? 'مفيش حاجة مطابقة في نشاطك' : 'لسه مفيش نشاط محفوظ'}
+                {query ? t('sections.search.noMatchTitle') : t('sections.search.emptyTitle')}
               </h2>
               <p className="mx-auto mt-2 max-w-sm text-[12px] leading-6 text-white/65">
                 {query
-                  ? 'جرّب كلمة تانية، أو اسأل دارس نفس السؤال على السبورة.'
-                  : 'أول درس أو خطة أو اختبار هيتسجل هنا تلقائيًا — وكل درس بيتحفظ بسبورته عشان تفتحه تاني من غير إعادة توليد.'}
+                  ? t('sections.search.noMatchHint')
+                  : t('sections.search.emptyHint')}
               </p>
               {value.trim() ? (
                 <Link
                   href={askHref}
                   className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-5 text-[12px] font-bold text-[#0B0D16] transition hover:bg-white/90"
                 >
-                  اسأل دارس: {value.trim().slice(0, 40)}
+                  {t('sections.search.askAbout', { query: value.trim().slice(0, 40) })}
                   <ArrowLeft className="size-3.5" aria-hidden />
                 </Link>
               ) : (

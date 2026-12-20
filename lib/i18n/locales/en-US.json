@@ -3293,11 +3293,11 @@
     "panHint": "Drag the board with your finger to see the rest of the lesson"
   },
   "shell": {
-      "auth": {
-        "signIn": "Sign in",
-        "signUp": "Create account",
-        "landing": "Darsak website"
-      },
+    "auth": {
+      "signIn": "Sign in",
+      "signUp": "Create account",
+      "landing": "Darsak website"
+    },
     "nav": {
       "tutor": "Tutor",
       "board": "Smart Whiteboard",
@@ -3372,7 +3372,17 @@
       "trend1": "Physics",
       "trend2": "Organic Chemistry",
       "trend3": "Calculus",
-      "trend4": "Grammar"
+      "trend4": "Grammar",
+      "askDarsak": "Ask Darsak",
+      "resultsFor": "Results for “{{query}}”",
+      "yourLatestActivity": "Your latest activity",
+      "resultsCount": "{{count}} results",
+      "lessonsCount": "{{count}} lessons",
+      "noMatchTitle": "Nothing matches in your activity",
+      "emptyTitle": "No saved activity yet",
+      "noMatchHint": "Try another word, or ask Darsak the same question on the whiteboard.",
+      "emptyHint": "Your first lesson, plan or quiz will be saved here automatically — every lesson keeps its board so you can reopen it without regenerating.",
+      "askAbout": "Ask Darsak: {{query}}"
     },
     "plans": {
       "title": "Study Plans",
