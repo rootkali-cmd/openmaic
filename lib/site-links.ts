@@ -3,7 +3,7 @@
  * The base is a public env so each deployment can point at its own landing
  * host without a code change; the current Heroku landing is the fallback.
  */
-const base = (process.env.NEXT_PUBLIC_DARSAK_WEB_URL ?? 'https://darsak-ai-0dad2515c6f0.herokuapp.com')
+const base = (process.env.NEXT_PUBLIC_DARSAK_WEB_URL ?? 'https://darsakai.com')
   .trim()
   .replace(/\/+$/, '');
 

@@ -8,7 +8,6 @@
 import {
   BookOpen,
   FlaskConical,
-  Library,
   MessageSquare,
   PenLine,
   Search,
@@ -17,13 +16,10 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-import { DARSAK_WEB_URL } from '@/lib/site-links';
-
 export interface ShellNavItem {
   key: string;
   icon: LucideIcon;
   href?: string;
-  /** Leaves the app for the Darsak landing site (the shared library). */
   external?: boolean;
 }
 
@@ -35,12 +31,6 @@ export const SHELL_NAV_ITEMS: ShellNavItem[] = [
   { key: 'classrooms', icon: BookOpen, href: '/classrooms' },
   { key: 'board', icon: PenLine, href: '/whiteboard' },
   { key: 'search', icon: Search, href: '/search' },
-  {
-    key: 'library',
-    icon: Library,
-    href: `${DARSAK_WEB_URL}/library`,
-    external: true,
-  },
   { key: 'plans', icon: Target, href: '/plans' },
   { key: 'tests', icon: FlaskConical, href: '/tests' },
   { key: 'leaderboard', icon: Trophy, href: '/leaderboard' },
