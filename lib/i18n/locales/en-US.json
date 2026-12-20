@@ -3403,7 +3403,9 @@
       "title": "Leaderboard",
       "headline": "Earn points to participate",
       "sub": "Every lesson you finish earns points that move you up the board.",
-      "cta": "Earn points"
+      "cta": "Earn points",
+      "emptyTitle": "No saved activity yet",
+      "emptyHint": "Ask Darsak your first question, or start a 10-minute focus session, and every number here counts itself."
     }
   }
 }

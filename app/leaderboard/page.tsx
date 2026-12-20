@@ -24,6 +24,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import { AppShell } from '@/components/shell/app-shell';
+import { EmptyState } from '@/components/shell/empty-state';
 import { FOCUS_OPEN_EVENT } from '@/components/shell/study-timer';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import {
@@ -230,29 +231,30 @@ export default function LeaderboardPage() {
           </section>
 
           {hydrated && !hasActivity ? (
-            <div className="mt-4 rounded-3xl border border-white/[0.08] bg-white/[0.03] px-6 py-9 text-center">
-              <p className="text-[13px] font-bold text-white">لسه مفيش نشاط محفوظ</p>
-              <p className="mx-auto mt-2 max-w-sm text-[11.5px] leading-6 text-white/65">
-                اسأل دارس أول سؤال، أو ابدأ جلسة تركيز ١٠ دقايق، وكل رقم هنا هيتحسب لوحده.
-              </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
-                <Link
-                  href="/whiteboard"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-5 text-[12px] font-bold text-[#0B0D16] transition hover:bg-white/90"
-                >
-                  اسأل دارس
-                  <ArrowLeft className="size-3.5" aria-hidden />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => window.dispatchEvent(new Event(FOCUS_OPEN_EVENT))}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 px-5 text-[12px] font-semibold text-white transition hover:bg-white/[0.06]"
-                >
-                  <Play className="size-3.5" aria-hidden />
-                  ابدأ تركيز
-                </button>
-              </div>
-            </div>
+            <EmptyState
+              className="mt-4"
+              title={t('sections.leaderboard.emptyTitle')}
+              description={t('sections.leaderboard.emptyHint')}
+              action={
+                <>
+                  <Link
+                    href="/whiteboard"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-5 text-[12px] font-bold text-[#0B0D16] transition hover:bg-white/90"
+                  >
+                    اسأل دارس
+                    <ArrowLeft className="size-3.5" aria-hidden />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new Event(FOCUS_OPEN_EVENT))}
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/20 px-5 text-[12px] font-semibold text-white transition hover:bg-white/[0.06]"
+                  >
+                    <Play className="size-3.5" aria-hidden />
+                    ابدأ تركيز
+                  </button>
+                </>
+              }
+            />
           ) : null}
 
           <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
