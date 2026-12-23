@@ -73,7 +73,7 @@ function apiBase(): string {
   return (
     process.env.DARSAK_API_URL ??
     process.env.NEXT_PUBLIC_DARSAK_WEB_URL ??
-    'https://darsak-ai-0dad2515c6f0.herokuapp.com'
+    'https://darsakai.com'
   ).replace(/\/+$/, '');
 }
 
