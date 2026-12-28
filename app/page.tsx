@@ -68,6 +68,28 @@ export default function TutorPage() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages, busy]);
 
+  // A hero topic carried through sign-in (`/?topic=…` from the Darsak
+  // handoff) prefills the ask box so the student can send it themselves —
+  // prefill only, never auto-sent. The param is stripped from the URL so a
+  // refresh or shared link does not resurrect it.
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const pending = params.get('topic')?.trim();
+      if (!pending) return;
+      setValue((current) => current || pending.slice(0, 600));
+      params.delete('topic');
+      const qs = params.toString();
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`,
+      );
+    } catch {
+      // No readable URL (SSR-adjacent contexts): nothing to prefill.
+    }
+  }, []);
+
   const ask = useCallback(
     async (raw: string) => {
       const question = raw.trim();
