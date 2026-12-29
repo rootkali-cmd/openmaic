@@ -3343,6 +3343,12 @@
       "minHint": "Minimum session is 10 minutes."
     }
   },
+  "voiceAlert": {
+      "noneBody": "This device has no Arabic voice, so narration may be mispronounced or silent. The lesson continues with on-screen text — keep reading, or enable an Arabic voice in your device settings.",
+      "unknownHint": "Can't hear a voice? Continue with text:",
+      "continueText": "Continue with text",
+      "nextLine": "Next line"
+  },
   "tutor": {
     "greeting": "Ready to learn something new today?",
     "greetingMorning": "Good morning! Ready to start?",

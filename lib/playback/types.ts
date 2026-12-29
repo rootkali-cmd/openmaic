@@ -36,6 +36,15 @@ export interface PlaybackEngineCallbacks {
   onSceneChange?: (sceneId: string) => void;
   onSpeechStart?: (text: string) => void;
   onSpeechEnd?: () => void;
+  /**
+   * Arabic narration has no usable Arabic browser voice. `'none'` (voices
+   * loaded, none Arabic) holds playback before the first line until the
+   * student picks text mode via `resumeWithTextMode()`; `'unknown'`
+   * (empty voice list after settling) is a non-blocking hint only.
+   */
+  onArabicVoiceMissing?: (kind: 'none' | 'unknown') => void;
+  /** Text-only narration (reading-time dwell, no browser voice) toggled. */
+  onVoiceTextModeChange?: (active: boolean) => void;
   onTextDelta?: (content: string) => void;
   onSpeakerChange?: (role: string) => void;
   onEffectFire?: (effect: Effect) => void;

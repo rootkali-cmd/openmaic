@@ -49,11 +49,24 @@ import {
 import { useCanvasStore } from '@/lib/store/canvas';
 import { useSettingsStore } from '@/lib/store/settings';
 import { ttsSelection } from '@/lib/audio/tts-selection';
+import {
+  detectArabicVoiceAvailability,
+  isArabicText,
+  type ArabicVoiceAvailability,
+} from '@/lib/audio/arabic-voice-availability';
 import { detectSpeechLang } from '@/lib/audio/browser-tts-preview';
 import { createLogger } from '@/lib/logger';
 import i18n from '@/lib/i18n/config';
 
 const log = createLogger('PlaybackEngine');
+
+/**
+ * Page-session latches for the Arabic-voice fallback. Engines are recreated
+ * per scene, so these live at module scope: once a student chooses text
+ * mode (or is shown the unknown-voices hint) it must not re-ask every scene.
+ */
+let sessionTextModeAccepted = false;
+let sessionUnknownVoiceHintShown = false;
 
 export class PlaybackEngine {
   private scenes: Scene[] = [];
@@ -88,6 +101,11 @@ export class PlaybackEngine {
   private browserTTSChunks: string[] = []; // sentence-level chunks for sequential playback
   private browserTTSChunkIndex: number = 0; // current chunk being spoken
   private browserTTSPausedChunks: string[] = []; // remaining chunks saved on pause (for cancel+re-speak)
+  // Arabic-voice gate: settled availability (cached; 'unknown' rechecks) and
+  // the speech text held before the first line until the student chooses
+  // text mode. While held, processNext() stays suspended so no line passes.
+  private voiceAvailabilityPromise: Promise<ArabicVoiceAvailability> | null = null;
+  private voiceChoicePendingText: string | null = null;
   private speechTimerRemaining: number = 0; // remaining ms (set on pause)
   private playbackGeneration: number = 0;
   // Keep the cursor on speech for progress/persistence; defer its cues until playback starts.
@@ -325,6 +343,61 @@ export class PlaybackEngine {
     }
   }
 
+  /**
+   * Student chose "continue with text" on the Arabic-voice alert: latch text
+   * mode for the page session and dwell the held line by reading time. The
+   * line's full text is already displayed (onSpeechStart fired before the
+   * gate), so nothing was spoken or skipped while waiting.
+   */
+  resumeWithTextMode(): void {
+    if (this.voiceChoicePendingText === null) return;
+    const text = this.voiceChoicePendingText;
+    this.voiceChoicePendingText = null;
+    sessionTextModeAccepted = true;
+    this.callbacks.onVoiceTextModeChange?.(true);
+    if (this.mode === 'playing') {
+      this.scheduleSpeechDwell(text, this.playbackGeneration, true);
+    } else if (this.mode === 'paused') {
+      // Arm the resume() remaining-time path instead of starting the timer.
+      this.speechTimerRemaining = this.textDwellMs(text);
+      this.speechTimerStart = Date.now();
+    }
+  }
+
+  /**
+   * Student tapped the small "if you hear no voice, continue with text" hint
+   * (shown when the voice list was still empty): switch the current line —
+   * and the rest of the session — to reading-time dwell, cancelling speech.
+   */
+  enableTextModeFromHint(): void {
+    sessionTextModeAccepted = true;
+    this.callbacks.onVoiceTextModeChange?.(true);
+    if (!this.browserTTSActive) return;
+    // While paused, pause() already moved the remaining chunks aside and
+    // cancelled them — read from whichever list still holds them.
+    const source =
+      this.browserTTSChunks.length > 0 ? this.browserTTSChunks.slice(this.browserTTSChunkIndex) : this.browserTTSPausedChunks;
+    const remaining = source.join(' ');
+    this.cancelBrowserTTS();
+    if (!remaining.trim()) return;
+    if (this.mode === 'playing') {
+      this.scheduleSpeechDwell(remaining, this.playbackGeneration, true);
+    } else if (this.mode === 'paused') {
+      this.speechTimerRemaining = this.textDwellMs(remaining);
+      this.speechTimerStart = Date.now();
+    }
+  }
+
+  /** "Next line" control for text mode: finish the current dwell now. */
+  skipCurrentSpeechLine(): void {
+    if (!this.speechTimer) return;
+    clearTimeout(this.speechTimer);
+    this.speechTimer = null;
+    this.speechTimerRemaining = 0;
+    this.callbacks.onSpeechEnd?.();
+    if (this.mode === 'playing') this.processNext();
+  }
+
   /** → idle */
   stop(): void {
     this.invalidatePlaybackGeneration();
@@ -344,6 +417,7 @@ export class PlaybackEngine {
       this.speechTimer = null;
     }
     this.speechTimerRemaining = 0;
+    this.voiceChoicePendingText = null;
     this.sceneIndex = 0;
     this.actionIndex = 0;
     this.savedSceneIndex = null;
@@ -575,6 +649,9 @@ export class PlaybackEngine {
    */
   private async processNext(generation: number = this.playbackGeneration): Promise<void> {
     if (this.mode !== 'playing' || !this.isCurrentGeneration(generation)) return;
+    // Arabic-voice gate: playback is held before the held line until the
+    // student chooses text mode (resumeWithTextMode clears this and dwells).
+    if (this.voiceChoicePendingText !== null) return;
 
     // Check for scene boundary (fire scene change callback at start of each new scene)
     if (this.actionIndex === 0 && this.sceneIndex < this.scenes.length) {
@@ -637,20 +714,7 @@ export class PlaybackEngine {
         // The estimate (CJK vs word-based pace, 2s floor, speed-adjusted) lives
         // in @/lib/choreography so the video exporter dwells identically.
         // Cancelled on pause; resume() calls processNext directly.
-        const scheduleReadingTimer = () => {
-          if (!this.isCurrentGeneration(generation)) return;
-          const speed = this.callbacks.getPlaybackSpeed?.() ?? 1;
-          const readingMs = estimateSpeechDurationMs(speechAction.text, { speed });
-          this.speechTimerStart = Date.now();
-          this.speechTimerRemaining = readingMs;
-          this.speechTimer = setTimeout(() => {
-            if (!this.isCurrentGeneration(generation)) return;
-            this.speechTimer = null;
-            this.speechTimerRemaining = 0;
-            this.callbacks.onSpeechEnd?.();
-            if (this.mode === 'playing') this.processNext(generation);
-          }, readingMs);
-        };
+        const scheduleReadingTimer = () => this.scheduleSpeechDwell(speechAction.text, generation);
 
         // A speech line with no text (e.g. a freshly inserted blank slide's
         // seeded clip, or one the user cleared) has nothing to synthesize —
@@ -663,7 +727,7 @@ export class PlaybackEngine {
           // The legacy URL of an unconverted pair rides along as the
           // fallback of last resort; converted documents carry no audioUrl.
           .play(speechAction.audioId || '', (speechAction as LegacySpeechAction).audioUrl)
-          .then((audioStarted) => {
+          .then(async (audioStarted) => {
             if (!this.isCurrentGeneration(generation)) return;
             if (!audioStarted) {
               // No pre-generated audio — try browser-native TTS only when it is
@@ -674,6 +738,31 @@ export class PlaybackEngine {
                 typeof window !== 'undefined' &&
                 window.speechSynthesis
               ) {
+                if (sessionTextModeAccepted) {
+                  // Student already chose text mode this page session: dwell
+                  // by reading time instead of speaking (no re-alert).
+                  this.callbacks.onVoiceTextModeChange?.(true);
+                  this.scheduleSpeechDwell(speechAction.text, generation, true);
+                  return;
+                }
+                if (isArabicText(speechAction.text)) {
+                  const availability = await this.resolveVoiceAvailability();
+                  if (!this.isCurrentGeneration(generation)) return;
+                  if (availability === 'none') {
+                    // No Arabic voice on this device: hold the line (its full
+                    // text is already on screen via onSpeechStart) until the
+                    // student chooses text mode — nothing is spoken or lost.
+                    this.voiceChoicePendingText = speechAction.text;
+                    this.callbacks.onArabicVoiceMissing?.('none');
+                    return;
+                  }
+                  if (availability === 'unknown' && !sessionUnknownVoiceHintShown) {
+                    // Empty voice list after settling (e.g. lazy platforms):
+                    // never block — speak as today and offer text mode.
+                    sessionUnknownVoiceHintShown = true;
+                    this.callbacks.onArabicVoiceMissing?.('unknown');
+                  }
+                }
                 this.playBrowserTTS(speechAction, generation);
               } else {
                 scheduleReadingTimer();
@@ -775,6 +864,53 @@ export class PlaybackEngine {
         this.processNext(generation);
         break;
     }
+  }
+
+  // ==================== Speech dwell (reading-time fallback) ====================
+
+  /** Dwell for one spoken line shown without voice (student reads it). */
+  private textDwellMs(text: string): number {
+    const speed = this.callbacks.getPlaybackSpeed?.() ?? 1;
+    const words = text.trim().split(/\s+/).filter(Boolean).length;
+    // ~420ms/word (≈140 wpm silent reading), clamped; never below the
+    // shared estimate so CJK pacing stays correct.
+    const textMs = Math.min(20000, Math.max(2500, (words * 420) / Math.max(speed, 0.1)));
+    return Math.max(estimateSpeechDurationMs(text, { speed }), textMs);
+  }
+
+  /**
+   * Dwell on one speech line by reading time (no audio). Pause/resume reuse
+   * the speechTimerRemaining bookkeeping, exactly like the TTS-off path.
+   */
+  private scheduleSpeechDwell(text: string, generation: number, textMode = false): void {
+    if (!this.isCurrentGeneration(generation)) return;
+    const readingMs = textMode
+      ? this.textDwellMs(text)
+      : estimateSpeechDurationMs(text, { speed: this.callbacks.getPlaybackSpeed?.() ?? 1 });
+    this.speechTimerStart = Date.now();
+    this.speechTimerRemaining = readingMs;
+    this.speechTimer = setTimeout(() => {
+      if (!this.isCurrentGeneration(generation)) return;
+      this.speechTimer = null;
+      this.speechTimerRemaining = 0;
+      this.callbacks.onSpeechEnd?.();
+      if (this.mode === 'playing') this.processNext(generation);
+    }, readingMs);
+  }
+
+  /** Settled Arabic-voice availability, cached unless the list was empty. */
+  private resolveVoiceAvailability(): Promise<ArabicVoiceAvailability> {
+    if (!this.voiceAvailabilityPromise) {
+      this.voiceAvailabilityPromise = detectArabicVoiceAvailability({
+        selectedVoice: ttsSelection()?.voice ?? null,
+      }).then((result) => {
+        // Empty-list verdicts are not latched: voices may load late, so the
+        // next Arabic line rechecks instead of trusting a stale snapshot.
+        if (result === 'unknown') this.voiceAvailabilityPromise = null;
+        return result;
+      });
+    }
+    return this.voiceAvailabilityPromise;
   }
 
   // ==================== Browser Native TTS ====================

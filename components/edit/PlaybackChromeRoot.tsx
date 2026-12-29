@@ -199,6 +199,10 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
     const [engineMode, setEngineMode] = useState<EngineMode>('idle');
     const [playbackCompleted, setPlaybackCompleted] = useState(false); // Distinguishes "never played" idle from "finished" idle
     const [lectureSpeech, setLectureSpeech] = useState<string | null>(null); // From PlaybackEngine (lecture)
+    // Arabic-voice gate: 'none' holds playback for the student's text-mode
+    // choice; 'unknown' is the non-blocking heard-nothing hint.
+    const [voiceNotice, setVoiceNotice] = useState<'none' | 'unknown' | null>(null);
+    const [voiceTextMode, setVoiceTextMode] = useState(false);
     const [currentPlaybackActionIndex, setCurrentPlaybackActionIndex] = useState<number | null>(0);
     const [liveSpeech, setLiveSpeech] = useState<string | null>(null); // From buffer (discussion/QA)
     const [speechProgress, setSpeechProgress] = useState<number | null>(null); // StreamBuffer reveal progress (0–1)
@@ -802,6 +806,12 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
           widgetSendMessage,
         );
 
+        // Fresh engine per scene: clear the previous scene's voice notice.
+        // (A latched text-mode choice re-fires onVoiceTextModeChange on the
+        // new engine's first Arabic line.)
+        setVoiceNotice(null);
+        setVoiceTextMode(false);
+
         // Create new PlaybackEngine
         const engine = new PlaybackEngine([currentScene], actionEngine, audioPlayerRef.current, {
           beforeSpeech: pauseInteractiveMedia,
@@ -848,6 +858,15 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
             // onSpeechStart replaces it or the scene transitions.
             // Clearing here causes fallback to idleText (first sentence).
             setActiveBubbleId(null);
+          },
+          onArabicVoiceMissing: (kind) => {
+            if (engineRef.current !== engine) return;
+            setVoiceNotice(kind);
+          },
+          onVoiceTextModeChange: (active) => {
+            if (engineRef.current !== engine) return;
+            setVoiceTextMode(active);
+            if (active) setVoiceNotice(null);
           },
           onEffectFire: (effect: Effect) => {
             // Add to lecture session with incrementing index
@@ -1819,6 +1838,46 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
                 isPresenting && 'absolute inset-x-0 bottom-0 z-20',
               )}
             >
+              {voiceNotice === 'none' && (
+                <div
+                  role="alert"
+                  className="mx-3 mt-2 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3"
+                >
+                  <p className="flex-1 text-[13px] leading-6 text-amber-100">
+                    {t('voiceAlert.noneBody')}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => engineRef.current?.resumeWithTextMode()}
+                    className="rounded-full bg-white px-4 py-1.5 text-[12px] font-bold text-black"
+                  >
+                    {t('voiceAlert.continueText')}
+                  </button>
+                </div>
+              )}
+              {voiceNotice === 'unknown' && (
+                <div className="mx-3 mt-2 flex flex-wrap items-center gap-2 px-1 text-[12px] text-fg-tertiary">
+                  <span>{t('voiceAlert.unknownHint')}</span>
+                  <button
+                    type="button"
+                    onClick={() => engineRef.current?.enableTextModeFromHint()}
+                    className="font-semibold text-fg underline underline-offset-4"
+                  >
+                    {t('voiceAlert.continueText')}
+                  </button>
+                </div>
+              )}
+              {voiceTextMode && voiceNotice !== 'none' && (
+                <div className="mx-3 mb-2 flex">
+                  <button
+                    type="button"
+                    onClick={() => engineRef.current?.skipCurrentSpeechLine()}
+                    className="rounded-full border border-border bg-elevation-level1 px-4 py-1.5 text-[12px] font-semibold text-fg"
+                  >
+                    {t('voiceAlert.nextLine')}
+                  </button>
+                </div>
+              )}
               <Roundtable
                 mode={mode}
                 initialParticipants={participants}
