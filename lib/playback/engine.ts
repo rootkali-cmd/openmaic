@@ -872,9 +872,10 @@ export class PlaybackEngine {
   private textDwellMs(text: string): number {
     const speed = this.callbacks.getPlaybackSpeed?.() ?? 1;
     const words = text.trim().split(/\s+/).filter(Boolean).length;
-    // ~420ms/word (≈140 wpm silent reading), clamped; never below the
-    // shared estimate so CJK pacing stays correct.
-    const textMs = Math.min(20000, Math.max(2500, (words * 420) / Math.max(speed, 0.1)));
+    // ~420ms/word (≈140 wpm silent reading); no upper clamp — a long line
+    // dwells proportionally so it is never cut off mid-read. Never below
+    // the shared estimate so CJK pacing stays correct.
+    const textMs = Math.max(2500, (words * 420) / Math.max(speed, 0.1));
     return Math.max(estimateSpeechDurationMs(text, { speed }), textMs);
   }
 

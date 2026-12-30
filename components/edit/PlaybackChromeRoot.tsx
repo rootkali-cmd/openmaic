@@ -1757,6 +1757,59 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
             />
           )}
 
+          {/* Arabic-voice alert row: sits between header and canvas so it is
+            visible immediately on mobile without covering slide or controls. */}
+          {voiceNotice === 'none' && (
+            <div
+              role="alert"
+              className="flex flex-wrap items-center gap-3 border-b border-amber-400/40 bg-amber-400/10 px-4 py-3"
+            >
+              <p className="flex-1 text-[13px] leading-6 text-amber-900 dark:text-amber-100">
+                {t('voiceAlert.noneBody')}
+              </p>
+              <button
+                type="button"
+                onClick={() => engineRef.current?.resumeWithTextMode()}
+                className="rounded-full bg-white px-4 py-1.5 text-[12px] font-bold text-black"
+              >
+                {t('voiceAlert.continueText')}
+              </button>
+              {lectureSpeech && (
+                <p className="max-h-28 w-full overflow-y-auto text-[13px] leading-6 text-amber-900 dark:text-amber-100">
+                  {lectureSpeech}
+                </p>
+              )}
+            </div>
+          )}
+          {voiceNotice === 'unknown' && (
+            <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2 text-[12px] text-fg-tertiary">
+              <span>{t('voiceAlert.unknownHint')}</span>
+              <button
+                type="button"
+                onClick={() => engineRef.current?.enableTextModeFromHint()}
+                className="font-semibold text-fg underline underline-offset-4"
+              >
+                {t('voiceAlert.continueText')}
+              </button>
+            </div>
+          )}
+          {voiceTextMode && voiceNotice !== 'none' && (
+            <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-2">
+              {lectureSpeech && (
+                <p className="max-h-28 min-w-0 flex-1 overflow-y-auto text-[13px] leading-6 text-fg-secondary">
+                  {lectureSpeech}
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={() => engineRef.current?.skipCurrentSpeechLine()}
+                className="rounded-full border border-border bg-elevation-level1 px-4 py-1.5 text-[12px] font-semibold text-fg"
+              >
+                {t('voiceAlert.nextLine')}
+              </button>
+            </div>
+          )}
+
           {/* Canvas Area — playback-only renderer. The parent Stage swaps
             this whole PlaybackChromeRoot out when entering edit mode, so
             no inline branching is needed here. */}
@@ -1838,46 +1891,6 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
                 isPresenting && 'absolute inset-x-0 bottom-0 z-20',
               )}
             >
-              {voiceNotice === 'none' && (
-                <div
-                  role="alert"
-                  className="mx-3 mt-2 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3"
-                >
-                  <p className="flex-1 text-[13px] leading-6 text-amber-100">
-                    {t('voiceAlert.noneBody')}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => engineRef.current?.resumeWithTextMode()}
-                    className="rounded-full bg-white px-4 py-1.5 text-[12px] font-bold text-black"
-                  >
-                    {t('voiceAlert.continueText')}
-                  </button>
-                </div>
-              )}
-              {voiceNotice === 'unknown' && (
-                <div className="mx-3 mt-2 flex flex-wrap items-center gap-2 px-1 text-[12px] text-fg-tertiary">
-                  <span>{t('voiceAlert.unknownHint')}</span>
-                  <button
-                    type="button"
-                    onClick={() => engineRef.current?.enableTextModeFromHint()}
-                    className="font-semibold text-fg underline underline-offset-4"
-                  >
-                    {t('voiceAlert.continueText')}
-                  </button>
-                </div>
-              )}
-              {voiceTextMode && voiceNotice !== 'none' && (
-                <div className="mx-3 mb-2 flex">
-                  <button
-                    type="button"
-                    onClick={() => engineRef.current?.skipCurrentSpeechLine()}
-                    className="rounded-full border border-border bg-elevation-level1 px-4 py-1.5 text-[12px] font-semibold text-fg"
-                  >
-                    {t('voiceAlert.nextLine')}
-                  </button>
-                </div>
-              )}
               <Roundtable
                 mode={mode}
                 initialParticipants={participants}
