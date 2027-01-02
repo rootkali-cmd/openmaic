@@ -38,8 +38,16 @@ describe('library URL compatibility', () => {
     'https://user@unpkg.com/katex@0.16.9/dist/katex.min.js',
     'https://unpkg.com:8080/katex@0.16.9/dist/katex.min.js',
     'https://cdn.jsdelivr.net/npm/chart.js@4?module',
-    'https://cdn.tailwindcss.com',
+    'https://cdn.tailwindcss.com?plugins=forms&other=1',
+    'https://cdn.tailwindcss.com/extra#frag',
   ])('preserves unknown URL %s', (url) => expect(mapInteractiveLibraryUrl(url)).toBeUndefined());
+  it('maps legacy Tailwind Play CDN to the local v4 runtime, preserving plugins', () => {
+    const local = interactiveLibraryUrl('@tailwindcss/browser');
+    expect(mapInteractiveLibraryUrl('https://cdn.tailwindcss.com')).toBe(local);
+    expect(mapInteractiveLibraryUrl('https://cdn.tailwindcss.com?plugins=forms')).toBe(
+      `${local}?plugins=forms`,
+    );
+  });
   it('maps package defaults, cdnjs aliases, scoped packages and protocol-relative URLs', () => {
     expect(mapInteractiveLibraryUrl('https://unpkg.com/chart.js@^4.0')).toBe(
       interactiveLibraryUrl('chart.js'),
@@ -81,13 +89,21 @@ describe('HTML source mapping', () => {
     const html = rewriteInteractiveLibraries(input).html;
     expect(html).toBe(input.replaceAll(three, interactiveLibraryUrl('three')));
   });
-  it('counts unmatched external resource hosts', () => {
+  it('counts unmatched external resource hosts (mapped legacy Tailwind excluded)', () => {
     const input =
       '<script src="https://cdn.tailwindcss.com"></script><link href="https://fonts.googleapis.com/css2"><script src="https://cdn.tailwindcss.com"></script>';
     expect(rewriteInteractiveLibraries(input).unmatchedExternalHosts).toEqual({
-      'cdn.tailwindcss.com': 2,
       'fonts.googleapis.com': 1,
     });
+  });
+  it('post-processor strips any remaining remote library refs with a visible note', () => {
+    const input =
+      '<html><head><script src="https://cdn.tailwindcss.com"></script><script src="https://evil.example.com/x.js"></script></head><body>hi</body></html>';
+    const out = postProcessInteractiveHtml(input);
+    expect(out).not.toContain('src="https://evil.example.com');
+    expect(out).not.toContain('https://cdn.tailwindcss.com');
+    expect(out).toContain('مكتبة خارجية محذوفة');
+    expect(out).toContain('vendor/interactive/@tailwindcss/browser@4.1.18');
   });
   it('uses a configurable base in mapping and prompts', () => {
     const base = 'https://assets.example.test/interactive';

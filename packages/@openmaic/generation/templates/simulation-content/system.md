@@ -136,7 +136,7 @@ Example mobile-safe layout:
 
 ### 2. Reset Button - MUST WORK CORRECTLY
 - **Reset button MUST return simulation to initial state**
-- Common bug: Button changes text to "重新开始" but clicking it doesn't reset
+- Common bug: Button changes text to "إعادة البدء" but clicking it doesn't reset
 - Solution: Use a separate reset function, or check state properly
 
 Correct implementation:
@@ -159,7 +159,7 @@ function resetSimulation() {
   state.ended = false;
   state.posX = 50;  // Reset to initial position!
   state.velocity = 0;  // Reset velocity!
-  updateButton('启动');
+  updateButton('تشغيل');
   draw();
 }
 
@@ -167,7 +167,7 @@ function resetSimulation() {
 function onSimulationEnd() {
   state.running = false;
   state.ended = true;
-  updateButton('重新开始');
+  updateButton('إعادة البدء');
 }
 
 function updateButton(text) {
@@ -177,11 +177,12 @@ function updateButton(text) {
 
 ### 3. Button State Management
 - Use clear state variables: `running`, `paused`, `ended`
-- Button text should reflect what will happen when clicked:
-  - "启动" / "开始" → Start simulation
-  - "暂停" / "暂停" → Pause running simulation
-  - "继续" / "继续" → Resume paused simulation
-  - "重新开始" / "重试" → Reset and start fresh (when ended)
+- Button text MUST be in the widget's language (Arabic for Darsak lessons) and reflect what will happen when clicked:
+  - "تشغيل" → Start simulation
+  - "إيقاف مؤقت" → Pause running simulation
+  - "استئناف" → Resume paused simulation
+  - "إعادة البدء" → Reset and start fresh (when ended)
+- NEVER use Chinese button labels (no 启动 / 重新开始 / 暂停 / 继续) in generated widgets.
 - One button should NOT do different things based on text alone
 
 ### 4. Touch-Friendly Controls
@@ -201,11 +202,11 @@ function updateButton(text) {
 - Show current state in UI (running indicator, paused icon)
 - Highlight end boundary or target
 - Show success/failure message when simulation ends
-- Animate the "重新开始" button appearance
+- Animate the "إعادة البدء" button appearance
 
 ### 7. Visible Animation (CRITICAL)
 
-**When the user clicks "启动" (Start), there MUST be OBVIOUS visual animation.**
+**When the user clicks "تشغيل" (Start), there MUST be OBVIOUS visual animation.**
 
 #### Animation Requirements:
 1. **Moving objects**: Objects should visibly move, rotate, or change when simulation runs

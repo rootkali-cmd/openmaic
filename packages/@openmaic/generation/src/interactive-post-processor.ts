@@ -16,7 +16,12 @@ import {
   rewriteInteractiveLibraries,
   type HtmlPatch,
 } from './interactive-library-mapper.js';
-import { interactiveLibraryUrl } from './interactive-libraries.js';
+import {
+  INTERACTIVE_ASSET_PATH,
+  INTERACTIVE_LIBRARIES,
+  interactiveAssetBaseUrl,
+  interactiveLibraryUrl,
+} from './interactive-libraries.js';
 
 /** Marks the KaTeX markup this module owns; a later pass replaces it instead of adding more. */
 const KATEX_INJECTION_MARKER = 'data-openmaic-katex';
@@ -27,8 +32,61 @@ const KATEX_INJECTION_MARKER = 'data-openmaic-katex';
  * #1966 CDN injection) is removed and injected again for the current asset
  * base, so a page re-processed with the same base comes out byte-identical.
  */
+/**
+ * Last-resort guard: after library mapping, any remaining external
+ * script/link reference is replaced by a visible Arabic comment instead
+ * of silently shipping a remote dependency. Local/platform asset URLs pass.
+ */
+function stripRemoteLibraryRefs(html: string): string {
+  const patches: HtmlPatch[] = [];
+  for (const node of htmlNodes(html)) {
+    if (!('tagName' in node)) continue;
+    const attrName =
+      node.tagName === 'script' ? 'src' : node.tagName === 'link' ? 'href' : undefined;
+    if (!attrName) continue;
+    const attr = node.attrs.find((entry) => entry.name === attrName);
+    if (!attr) continue;
+    let parsed: URL;
+    try {
+      parsed = new URL(attr.value.startsWith('//') ? `https:${attr.value}` : attr.value);
+    } catch {
+      continue;
+    }
+    if (!['https:', 'http:'].includes(parsed.protocol)) continue;
+    if (parsed.pathname.startsWith(`${INTERACTIVE_ASSET_PATH}/`)) continue;
+    // Platform asset URLs: the mapper rewrites authored CDN refs to the
+    // configured base, and re-processing must recognize every base the page
+    // already carries (current base, or a previous deployment's base the
+    // mapper is about to re-point). Keep any URL whose path contains an
+    // owned library segment (`/<pkg>@<version>/...`). The mapper already
+    // ran before this guard, so kept URLs are its own output (possibly
+    // under a previous base it just re-pointed) — never authored CDNs.
+    const ownedSegment = INTERACTIVE_LIBRARIES.some((lib) =>
+      parsed.pathname.includes(`/${lib.package}@${lib.version}/`),
+    );
+    if (ownedSegment) continue;
+    try {
+      const base = new URL(interactiveAssetBaseUrl(), 'https://openmaic.invalid');
+      if (parsed.origin === base.origin && parsed.pathname.startsWith(`${base.pathname.replace(/\/$/, '')}/`)) {
+        continue;
+      }
+    } catch {
+      /* fall through to stripping */
+    }
+    const loc = node.sourceCodeLocation?.attrs?.[attr.name];
+    if (!loc) continue;
+    patches.push({
+      start: node.sourceCodeLocation?.startOffset ?? loc.startOffset,
+      end: node.sourceCodeLocation?.endOffset ?? loc.endOffset,
+      text: `<!-- مكتبة خارجية محذوفة (لا CDN): ${parsed.hostname} — جرّب توليد الدرس من جديد -->`,
+    });
+  }
+  return patches.length ? patchHtml(html, patches) : html;
+}
+
 export function postProcessInteractiveHtml(html: string): string {
   let processed = rewriteInteractiveLibraries(stripKatexInjection(html)).html;
+  processed = stripRemoteLibraryRefs(processed);
   const patches: HtmlPatch[] = [];
   let hasMath = false;
   for (const node of htmlNodes(processed)) {

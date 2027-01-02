@@ -43,7 +43,18 @@ export function mapInteractiveLibraryUrl(
   }
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.port)
     return undefined;
-  // Query parameters can change CDN output (e.g. ?module, ?plugins=). Never guess.
+  // Legacy Tailwind Play CDN (v3): map to the locally hosted v4 browser
+  // runtime. A lone `?plugins=...` query is preserved verbatim on the local
+  // URL (v4 ignores it today; dropping it silently would lose intent).
+  // Any other query or fragment still refuses mapping.
+  if (url.hostname === 'cdn.tailwindcss.com' && (url.pathname === '' || url.pathname === '/')) {
+    const plugins = url.searchParams.get('plugins');
+    const onlyPlugins = [...url.searchParams.keys()].every((k) => k === 'plugins') && !url.hash;
+    if (!onlyPlugins) return undefined;
+    const local = interactiveLibraryUrl('@tailwindcss/browser', undefined, baseUrl);
+    return plugins ? `${local}?plugins=${encodeURIComponent(plugins)}` : local;
+  }
+  // Query parameters can change CDN output (e.g. ?module). Never guess.
   if (url.search || url.hash) return undefined;
   let name: string;
   let version: string;
